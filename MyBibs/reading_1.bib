@@ -1,0 +1,774 @@
+(This is how I understand the "big picture", doesn't necessary need to be the case)
+Druing my reading, I realized that most of the research in the field can be classified into answering one or more of the following questions:
+1. how would programmer write code?
+1.1 How programmer with different background write code?
+2. how would programmer read code
+2.1 How programmer with different background read code?
+3. What kind of reading method is "better/worse" for programmers? 
+3.1 What kind of background is "better/worse" for programmers?
+4. What kind of code is "better/worse" to understand for programmers?
+4.1 What kind of code is "better/worse" to understand for programmers? 
+And further disect the four questions from multiple dimensions:
+    1. by asking specific questions: (such as regarding how to write code1-> how developers give names):
+    2. And investigating the what and why of those questions, such as explaining the result using cognitive science.
+Background of programmers, such as senior vs. junior programmers, demographic of programmers etc. 
+
+
+******************************************************************************************************************************************************
+******************************************************************************************************************************************************
+******************************************************************************************************************************************************
+In this bib file, I am putting in papers that answers the following questions:
+1. how would programmer write code
+2. how would programmer read code
+3. What kind of reading method is "better/worse" for programmers? 
+4. What kind of code is "better/worse" to understand for programmers?
+If a paper talks about more than one aspect, I would put it in the most related section. Because 1 and 2 are related, 3 and 4 are related
+******************************************************************************************************************************************************
+******************************************************************************************************************************************************
+******************************************************************************************************************************************************
+
+======================================================================================================================================================
+Section 1. How would programmer write code
+======================================================================================================================================================
+@ARTICLE{9018121,
+  author={Feitelson, Dror G. and Mizrahi, Ayelet and Noy, Nofar and Shabat, Aviad Ben and Eliyahu, Or and Sheffer, Roy},
+  journal={IEEE Transactions on Software Engineering}, 
+  title={How Developers Choose Names}, 
+  year={2022},
+  volume={48},
+  number={1},
+  pages={37-52},
+  doi={10.1109/TSE.2020.2976920},
+  annote={
+      main
+      1. describe an object in Hebrew, and ask the participants to name it in english.
+      2. Also proposed a name suggestion algorithm
+      synonyms (different words that mean the same thing), polysemy (words with multiple meanings), and homonyms (different words with identical spelling)
+  }
+}
+
+@INPROCEEDINGS {8090138,
+    author = {A. Swidan and A. Serebrenik and F. Hermans},
+    booktitle = {2017 IEEE 17th International Working Conference on Source Code Analysis and Manipulation (SCAM)},
+    title = {How do Scratch Programmers Name Variables and Procedures?},
+    year = {2017},
+    volume = {},
+    issn = {2470-6892},
+    pages = {51-60},
+    abstract = {Research shows the importance of selecting good names to identifiers in software code: more meaningful names improve readability. In particular, several guidelines encourage long and descriptive variable names. A recent study analyzed the use of variable names in five programming languages, focusing on single-letter variable names, because of the apparent contradiction between their frequent use and the fact that these variables violate the aforementioned guidelines. In this paper, we analyze variables in Scratch, a popular block-based language aimed at children. We start by replicating the above single-letter study for Scratch. We augment this study by analyzing single-letter procedure names, and by investigating the use of Scratch specific naming patterns: spaces in variable names, numerics as variables and textual labels in procedure names. The results of our analysis show that Scratch programmers often prefer longer identifier names than developers in other languages, while Scratch procedure names have even longer names than Scratch variables. For the single-letter variables, the most frequent names are x, y, and i. Single-letter procedures are less popular, but show more tendency to be in upper case. When compared to the other programming languages, the usage of single uppercase letters in Scratch variables seems to be similar to the pattern found in Perl, while for the lowercase letters-to the pattern found in Java. Concerning Scratch specific features, 44% of the unique variable names and 34% of the projects in the dataset include at least one space. The usage of textual labels between parameters in procedure names appears as not common, however textual patterns used imply an influence from textual languages, for example by using brackets. Previous research indicate the identifier names as one significant issue in transitioning from visual block-based to textual programming languages. The naming patterns we found support this claim for Scratch programmers who may incur difficulties when transitioning to the use of mainstream textual programming languages. Those languages restrict the use of spaces in identifiers and more often divert into short and single-letter names- tendencies opposite to the naming preferences in Scratch.},
+    keywords = {sprites (computer);java;visualization;programming profession;software},
+    doi = {10.1109/SCAM.2017.12},
+    url = {https://doi.ieeecomputersociety.org/10.1109/SCAM.2017.12},
+    publisher = {IEEE Computer Society},
+    address = {Los Alamitos, CA, USA},
+    month = {sep},
+    annote = {
+        Main-40
+        Interestingly, even single-letter names may convey meaning, provided the right letter is chosen.
+    }
+}
+
+@INPROCEEDINGS{1421034,
+    author={Storey, M.-A.},
+    booktitle={13th International Workshop on Program Comprehension (IWPC'05)}, 
+    title={Theories, methods and tools in program comprehension: past, present and future}, 
+    year={2005},
+    volume={},
+    number={},
+    pages={181-191},
+    abstract={Program comprehension research can be characterized by both the theories that provide rich explanations about how programmers comprehend software, as well as the tools that are used to assist in comprehension tasks. During this talk the author review some of the key cognitive theories of program comprehension that have emerged. Using these theories as a canvas, the author then explores how tools that are popular today have evolved to support program comprehension. Specifically, the author discusses how the theories and tools are related and reflect on the research methods that were used to construct the theories and evaluate the tools. The reviewed theories and tools will be further differentiated according to human characteristics, program characteristics, and the context for the various comprehension tasks. Finally, the author predicts how these characteristics will change in the future and speculate on how a number of important research directions could lead to improvements in program comprehension tools and methods.},
+    keywords={},
+    doi={10.1109/WPC.2005.38},
+    ISSN={1092-8138},
+    month={May},
+    annote = {
+        Main-39
+        These results should be followed by research on the interaction of naming with cognitive processes in the brain
+        Related to the congitive studies on naming
+    }
+}
+
+
+
+======================================================================================================================================================
+Section 2. How would programmer read code
+Reoccuring keywards: Top down/ bottom up/ opprotunisitic
+Related to language backgrounds: 
+1. 7961504
+2. 10.1145/266399.266414
+3. 10.1145/2568225.2568252
+======================================================================================================================================================
+@inproceedings{10.1145/266399.266414,
+    author = {von Mayrhauser, Anneliese and Vans, A. Marie},
+    title = {Program Understanding Behavior during Debugging of Large Scale Software},
+    year = {1997},
+    isbn = {0897919920},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/266399.266414},
+    doi = {10.1145/266399.266414},
+    booktitle = {Papers Presented at the Seventh Workshop on Empirical Studies of Programmers},
+    pages = {157–179},
+    numpages = {23},
+    location = {Alexandria, Virginia, USA},
+    series = {ESP '97},
+    annote = {
+        Main-32-32
+        Studied the behavior of programmers when reading code: percentage of Top down/bottom up
+        A. von Mayrhauser cited himself:
+        A. von Mayrhauser and A. Vans, Industrial Experience with an Integrated Code Comprehension Model, In: IEE Software Engineering Journal, Sept. 1995, pp. 171 - 182.
+            This citation talked about that programmers will set up a mental model before reading the program
+            I can't find this book online, so might need to read more on this reference. 
+    }
+}
+
+@INPROCEEDINGS{7961504,
+    author={Avidan, Eran and Feitelson, Dror G.},
+    booktitle={2017 IEEE/ACM 25th International Conference on Program Comprehension (ICPC)}, 
+    title={Effects of Variable Names on Comprehension: An Empirical Study}, 
+    year={2017},
+    volume={},
+    number={},
+    pages={55-65},
+    keywords={},
+    doi={10.1109/ICPC.2017.27},
+    ISSN={},
+    month={May},
+    annote = {
+        Main-4
+        Another work by dror. 
+        Avidan and Feitelson have shown that misleading identifier names are worse than meaningless names like consecutive letters of the alphabet, as they may lead to errors in program comprehension
+    }
+}
+
+@inproceedings{10.1145/2601248.2601251,
+    author = {Salviulo, Felice and Scanniello, Giuseppe},
+    title = {Dealing with Identifiers and Comments in Source Code Comprehension and Maintenance: Results from an Ethnographically-Informed Study with Students and Professionals},
+    year = {2014},
+    isbn = {9781450324762},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/2601248.2601251},
+    doi = {10.1145/2601248.2601251},
+    abstract = {There are a number of empirical studies that assess the benefit deriving from the use of documentation and models in the execution of maintenance tasks. The greater part of these studies are quantitative and fail to analyze the values, beliefs, and assumptions that inform and shape source code comprehensibility and maintainability. We designed and conducted a qualitative study to understand the role of source code comments and identifiers in source code comprehensibility and maintainability. In particular, we sought to understand how novice and young professional developers perceive comments and identifier names after they have inspected the system behavior visible in its user interfaces. Novice developers were 18 third-year Bachelor students in Computer Science. The young professional developers were 12 and had work experience in between 3 months and 2 and half years. The used qualitative methodological approach is ethnographic. We asked the participants to inspect the behavior of a Java application visible in its user interfaces and then to comprehend and modify the source code of that application. We immersed ourselves and participated to the study, while collecting data by means of contemporaneous field notes, audio recordings, and copies of various artifacts. From the collected data, we have identified insights into comprehension and maintenance practices. The main insights can be summarized as follows: (i) with respect to novice developers, professional developers prefer to deal with identifier names rather than comments, (ii) all the participants indicate as essential the use of naming convention techniques for identifiers, and (iii) for all the participants the names of identifiers are important and should be properly chosen. Summarizing, independently from the kind of developer, it is advisable to use naming convention techniques and to properly choose identifiers.},
+    booktitle = {Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering},
+    articleno = {48},
+    numpages = {10},
+    keywords = {software maintenance, qualitative study, program comprehension, ethnographically-informed study},
+    location = {London, England, United Kingdom},
+    series = {EASE '14},
+    annote = {
+        Main-34
+        1. experienced developers prefer to rely on variable names rather than on comments for comprehension and maintenance 
+        *. should read about his methods 
+    }
+}
+
+
+
+
+@inproceedings{10.1145/2568225.2568252,
+    author = {Siegmund, Janet and K\"{a}stner, Christian and Apel, Sven and Parnin, Chris and Bethmann, Anja and Leich, Thomas and Saake, Gunter and Brechmann, Andr\'{e}},
+    title = {Understanding Understanding Source Code with Functional Magnetic Resonance Imaging},
+    year = {2014},
+    isbn = {9781450327565},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/2568225.2568252},
+    doi = {10.1145/2568225.2568252},
+    abstract = {Program comprehension is an important cognitive process that inherently eludes direct measurement. Thus, researchers are struggling with providing suitable programming languages, tools, or coding conventions to support developers in their everyday work. In this paper, we explore whether functional magnetic resonance imaging (fMRI), which is well established in cognitive neuroscience, is feasible to soundly measure program comprehension. In a controlled experiment, we observed 17 participants inside an fMRI scanner while they were comprehending short source-code snippets, which we contrasted with locating syntax errors. We found a clear, distinct activation pattern of five brain regions, which are related to working memory, attention, and language processing---all processes that fit well to our understanding of program comprehension. Our results encourage us and, hopefully, other researchers to use fMRI in future studies to measure program comprehension and, in the long run, answer questions, such as: Can we predict whether someone will be an excellent programmer? How effective are new languages and tools for program understanding? How should we train programmers?},
+    booktitle = {Proceedings of the 36th International Conference on Software Engineering},
+    pages = {378–389},
+    numpages = {12},
+    keywords = {Functional magnetic resonance imaging, program comprehension},
+    location = {Hyderabad, India},
+    series = {ICSE 2014},
+    annote = {
+        Main-37
+        Another study on cognitive perspective of reading code
+        Groundbreaking work by Siegmund et al. using fMRI brain imaging has shown that understanding source code activates parts of the brain related to language processing
+        I can use this in my paper
+    }
+}
+
+======================================================================================================================================================
+Section 3. What kind of reading method is "better/worse" for programmers? 
+Reoccuring keywards: name suggestion, code smmarization
+Related to language backgrounds: 
+1. 6062165
+======================================================================================================================================================
+@inproceedings{10.1145/2635868.2635883,
+    author = {Allamanis, Miltiadis and Barr, Earl T. and Bird, Christian and Sutton, Charles},
+    title = {Learning Natural Coding Conventions},
+    year = {2014},
+    isbn = {9781450330565},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/2635868.2635883},
+    doi = {10.1145/2635868.2635883},
+    abstract = {Every programmer has a characteristic style, ranging from preferences about identifier naming to preferences about object relationships and design patterns. Coding conventions define a consistent syntactic style, fostering readability and hence maintainability. When collaborating, programmers strive to obey a project’s coding conventions. However, one third of reviews of changes contain feedback about coding conventions, indicating that programmers do not always follow them and that project members care deeply about adherence. Unfortunately, programmers are often unaware of coding conventions because inferring them requires a global view, one that aggregates the many local decisions programmers make and identifies emergent consensus on style. We present NATURALIZE, a framework that learns the style of a codebase, and suggests revisions to improve stylistic consistency. NATURALIZE builds on recent work in applying statistical natural language processing to source code. We apply NATURALIZE to suggest natural identifier names and formatting conventions. We present four tools focused on ensuring natural code during development and release management, including code review. NATURALIZE achieves 94 \% accuracy in its top suggestions for identifier names. We used NATURALIZE to generate 18 patches for 5 open source projects: 14 were accepted.},
+    booktitle = {Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering},
+    pages = {281–293},
+    numpages = {13},
+    keywords = {Coding conventions, naturalness of software},
+    location = {Hong Kong, China},
+    series = {FSE 2014}, 
+    annote = {
+        1. machine learning to fix naming of identifiers so that everybody understand each other. 
+    }
+}
+
+@INPROCEEDINGS{6062165,
+    author={Haiduc, Sonia and Aponte, Jairo and Marcus, Andrian},
+    booktitle={2010 ACM/IEEE 32nd International Conference on Software Engineering}, 
+    title={Supporting program comprehension with source code summarization}, 
+    year={2010},
+    volume={2},
+    number={},
+    pages={223-226},
+    abstract={One of the main challenges faced by today's developers is keeping up with the staggering amount of source code that needs to be read and understood. In order to help developers with this problem and reduce the costs associated with it, one solution is to use simple textual descriptions of source code entities that developers can grasp easily, while capturing the code semantics precisely. We propose an approach to automatically determine such descriptions, based on automated text summarization technology.},
+    keywords={},
+    doi={10.1145/1810295.1810335},
+    ISSN={1558-1225},
+    month={May},
+    annote = {
+        main-18
+        code summerization
+    }
+}
+
+@article{Alon2018code2seqGS,
+    title={code2seq: Generating Sequences from Structured Representations of Code},
+    author={Uri Alon and Shaked Brody and Omer Levy and Eran Yahav},
+    journal={ArXiv},
+    year={2018},
+    volume={abs/1808.01400},
+    url={https://api.semanticscholar.org/CorpusID:51926976},
+    annote = {
+        Main-2
+        Code summarization
+        Raychev used machine learning on “big code” to predict variable names, achieving 62 percent accuracy [31], 
+        and Alon et al. exploit the code structure to predict method names [2].
+    }
+}
+
+@INPROCEEDINGS{8812134,
+    author={Liu, Kui and Kim, Dongsun and Bissyandé, Tegawendé F. and Kim, Taeyoung and Kim, Kisub and Koyuncu, Anil and Kim, Suntae and Le Traon, Yves},
+    booktitle={2019 IEEE/ACM 41st International Conference on Software Engineering (ICSE)}, 
+    title={Learning to Spot and Refactor Inconsistent Method Names}, 
+    year={2019},
+    volume={},
+    number={},
+    pages={1-12},
+    abstract={To ensure code readability and facilitate software maintenance, program methods must be named properly. In particular, method names must be consistent with the corresponding method implementations. Debugging method names remains an important topic in the literature, where various approaches analyze commonalities among method names in a large dataset to detect inconsistent method names and suggest better ones. We note that the state-of-the-art does not analyze the implemented code itself to assess consistency. We thus propose a novel automated approach to debugging method names based on the analysis of consistency between method names and method code. The approach leverages deep feature representation techniques adapted to the nature of each artifact. Experimental results on over 2.1 million Java methods show that we can achieve up to 15 percentage points improvement over the state-of-the-art, establishing a record performance of 67.9% F1- measure in identifying inconsistent method names. We further demonstrate that our approach yields up to 25% accuracy in suggesting full names, while the state-of-the-art lags far behind at 1.1% accuracy. Finally, we report on our success in fixing 66 inconsistent method names in a live study on projects in the wild.},
+    keywords={},
+    doi={10.1109/ICSE.2019.00019},
+    ISSN={1558-1225},
+    month={May},
+    annote={
+        Main-27
+        Tools making naming concise and consistent
+    }
+}
+
+
+======================================================================================================================================================
+Section 4. What kind of code is "better/worse" to understand for programmers?
+Reoccuring keywards: Software metrics, OOP
+Related to language backgrounds(I can use): 
+1. 10.1145/2597008.2597140 (identifier density)
+2. 1421019
+3. Arnaoudova2015LinguisticAW
+4. 1631100
+5. Takang1996TheEO
+6. 10.1145/3196321.3196332
+7. 883022
+======================================================================================================================================================
+@inproceedings{10.1145/2597008.2597140,
+    author = {Jbara, Ahmad and Feitelson, Dror G.},
+    title = {On the Effect of Code Regularity on Comprehension},
+    year = {2014},
+    isbn = {9781450328791},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/2597008.2597140},
+    doi = {10.1145/2597008.2597140},
+    abstract = {It is naturally easier to comprehend simple code relative to complicated code. Regrettably, there is little agreement on how to effectively measure code complexity. As a result simple generalpurpose metrics are often used, such as lines of code (LOC), Mc- Cabe’s cyclomatic complexity (MCC), and Halstead’s metrics. But such metrics just count syntactic features, and ignore details of the code’s global structure, which may also have an effect on understandability. In particular, we suggest that code regularity—where the same structures are repeated time after time—may significantly reduce complexity, because once one figures out the basic repeated element it is easier to understand additional instances. We demonstrate this by controlled experiments where subjects perform cognitive tasks on different versions of the same basic function. The results indicate that versions with significant regularity lead to better comprehension, while taking similar time, despite being longer and having higherMCC. These results indicate that regularity is another attribute of code that should be taken into account in the context of studying the code’s complexity and comprehension. Moreover, the fact that regularity may compensate for LOC and MCC demonstrates that complexity cannot be decomposed into independently addable contributions by individual attributes.},
+    booktitle = {Proceedings of the 22nd International Conference on Program Comprehension},
+    pages = {189–200},
+    numpages = {12},
+    keywords = {MCC, Code regularity, LOC, code complexity},
+    location = {Hyderabad, India},
+    series = {ICPC 2014},
+    annote = {
+        main-32
+        0. introduce an approach to measuring the cognitive complexity of source code, by deriving the identifier density. 
+        1. People understand code using short term memory (STM)
+        2. Use STM to evaluate quality of software system
+        3. Understanding Large Scale Software System
+            1. how to keep track of every thing
+            2. filtering and interpreting large quantity of info for human
+        4. A well-known effort to define metrics that correspond to cognitive effort and complexity is the work of Halstead [18]. (These works should be classified as cognitive explanation on why certain software metrics works)
+        5. They are trying to proof that regularity is also a good metrics: Regularity means consistent identifiers' naming
+        6. Cited a lot on Funtional Cohesion: This is probably an important software metrics to look into. : at 2.4. And also program slicing metrics, as if they are the same topic. 
+    }
+}
+
+@INPROCEEDINGS{366952,
+    author={Briand, L.C. and Morasca, S. and Basili, V.R.},
+    booktitle={1993 Conference on Software Maintenance}, 
+    title={Measuring and assessing maintainability at the end of high level design}, 
+    year={1993},
+    volume={},
+    number={},
+    pages={88-87},
+    abstract={Software architecture appears to be one of the main factors affecting software maintainability. Therefore, in order to be able to predict and assess maintainability early in the development process one needs to be able to measure the high-level design characteristics that affect the change process. To this end, a measurement approach based on precise assumptions derived from the change process is proposed. The change process is based on object-oriented design principles and is partially language independent. Metrics for cohesion, coupling, and visibility are defined in order to capture the difficulty of isolating, understanding, designing and validating changes.<>},
+    keywords={},
+    doi={10.1109/ICSM.1993.366952},
+    ISSN={},
+    month={Sep.},
+    annote = {
+        Main-32-7
+        1. See abtraction, introduced cohesion, coupling etc. to measure software
+        2. Software inspection as a metrics to measure program to be weather good or bad
+
+    }
+}
+
+@book{10.5555/2700539,
+    author = {Fenton, Norman and Bieman, James},
+    title = {Software Metrics: A Rigorous and Practical Approach, Third Edition},
+    year = {2014},
+    isbn = {1439838224},
+    publisher = {CRC Press, Inc.},
+    address = {USA},
+    edition = {3rd},
+    abstract = {A Framework for Managing, Measuring, and Predicting Attributes of Software Development Products and Processes Reflecting the immense progress in the development and use of software metrics in the past decades, Software Metrics: A Rigorous and Practical Approach, Third Edition provides an up-to-date, accessible, and comprehensive introduction to software metrics. Like its popular predecessors, this third edition discusses important issues, explains essential concepts, and offers new approaches for tackling long-standing problems. New to the Third Edition This edition contains new material relevant to object-oriented design, design patterns, model-driven development, and agile development processes. It includes a new chapter on causal models and Bayesian networks and their application to software engineering. This edition also incorporates recent references to the latest software metrics activities, including research results, industrial case studies, and standards. Suitable for a Range of Readers With numerous examples and exercises, this book continues to serve a wide audience. It can be used as a textbook for a software metrics and quality assurance course or as a useful supplement in any software engineering course. Practitioners will appreciate the important results that have previously only appeared in research-oriented publications. Researchers will welcome the material on new results as well as the extensive bibliography of measurement-related information. The book also gives software managers and developers practical guidelines for selecting metrics and planning their use in a measurement program.},
+    annote = {
+        Main-32-14
+        The Founder/definition of software metrics? 
+    }
+}
+
+
+@inproceedings{10.1145/336512.336588,
+    author = {Fenton, Norman E. and Neil, Martin},
+    title = {Software Metrics: Roadmap},
+    year = {2000},
+    isbn = {1581132530},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/336512.336588},
+    doi = {10.1145/336512.336588},
+    booktitle = {Proceedings of the Conference on The Future of Software Engineering},
+    pages = {357–370},
+    numpages = {14},
+    keywords = {risk assessment, software metrics, casual models, Bayesian belief nets, multi-criteria decision aid},
+    location = {Limerick, Ireland},
+    series = {ICSE '00},
+    annote = {
+        Main-32-15
+        Another book by Fenton on Software Metrics
+    }
+}
+
+
+@article{LI1993111,
+    title = {Object-oriented metrics that predict maintainability},
+    journal = {Journal of Systems and Software},
+    volume = {23},
+    number = {2},
+    pages = {111-122},
+    year = {1993},
+    note = {Object-Oriented Software},
+    issn = {0164-1212},
+    doi = {https://doi.org/10.1016/0164-1212(93)90077-B},
+    url = {https://www.sciencedirect.com/science/article/pii/016412129390077B},
+    author = {Wei Li and Sallie Henry},
+    abstract = {Software metrics have been studied in the procedural paradigm as a quantitative means of assessing the software development process as well as the quality of software products. Several studies have validated that various metrics are useful indicators of maintenance effort in the procedural paradigm. However, software metrics have rarely been studied in the object-oriented paradigm. Very few metrics have been proposed to measure object-oriented systems, and the proposed ones have not been validated. This research concentrates on several object-oriented software metrics and the validation of these metrics with maintenance effort in two commercial systems. Statistical analyses of a prediction model incorporating 10 metrics were performed. In addition, a more compact model with fewer metrics is presented.},
+    annote = {
+        Main-32-30
+        Introducing some Metrics for OOP software
+    }
+}
+
+@article{Shneiderman1976ExploratoryEI,
+    title={Exploratory experiments in programmer behavior},
+    author={Ben Shneiderman},
+    journal={International Journal of Computer \& Information Sciences},
+    year={1976},
+    volume={5},
+    pages={123-143},
+    url={https://api.semanticscholar.org/CorpusID:21438876},
+    annote = {
+        Main-32-38
+        Emperical research, the largely usage of conditional "IF" and arithmetics might affect code readability?
+        Also talked about Chunking
+        Cited: D. D. McCracken, A Simplified Guide to FORTRAN Programming (John Wiley & Sons, New York, 1974). 
+            In this citation talked about IF statement should be avoided. 
+    }
+}
+
+@ARTICLE{5010248,
+    author={Weiser, Mark},
+    journal={IEEE Transactions on Software Engineering}, 
+    title={Program Slicing}, 
+    year={1984},
+    volume={SE-10},
+    number={4},
+    pages={352-357},
+    abstract={Program slicing is a method for automatically decomposing programs by analyzing their data flow and control flow. Starting from a subset of a program's behavior, slicing reduces that program to a minimal form which still produces that behavior. The reduced program, called a ``slice,'' is an independent program guaranteed to represent faithfully the original program within the domain of the specified subset of behavior. Some properties of slices are presented. In particular, finding statement-minimal slices is in general unsolvable, but using data flow analysis is sufficient to find approximate slices. Potential applications include automatic slicing tools for debuggng and parallel processing of slices.},
+    keywords={},
+    doi={10.1109/TSE.1984.5010248},
+    ISSN={1939-3520},
+    month={July},
+    annote = {
+        Main-32-40
+        Program sclicing: code reduction techniques
+    }
+}
+
+@article{undefined_1,
+    author = {Tom Klemola},
+    title = {A Cognitive Model for Complexity Metrics},
+    journal = {
+        Centre for Object-Oriented Technology Applications and Research,
+        University of Technology, Sydney
+        New South Wales
+        AUSTRALIA,},
+    year = {unknown},
+    annote = {
+        Main-32-26
+        1. When coding went from assymbly to higher level language to GUI programming, classic software matrics strat to be less effective to predict programs's understandability. So they introduced measuring using STM/LTM and experties.  
+        2. LTM = recognize when seen again, When comprehension involves recognition of something known rather than derivin the solution to a problem, the comprehension process has been measured to be about 10 times faster. (look at his reference)
+        *. There are many other concepts here that are not related to this article, but worth spend time reading to understand "how to study" or "how to comprehend"
+        3. Some traditional complexity metrics can be supported by the fact that they are clearly related to cognitive limitations. 
+    }
+}
+
+@article{Ericsson1995-ERILWM,
+    author = {K. Anders Ericsson and Walter Kintsch},
+    doi = {10.1037/0033-295x.102.2.211},
+    journal = {Psychological Review},
+    number = {2},
+    pages = {211--245},
+    title = {Long-Term Working Memory},
+    volume = {102},
+    year = {1995},
+    annote = {
+        1. A person's experience and general knowledge can have a significant impact on their performance, especially when their background is relevant to the task
+        *. Regardless, Need to read, to understand how human comprehend. 
+    }
+}
+
+@article{undefined-2,
+    author = {Brito e Abreu, Fernando and Goulão, Miguel and (inesc/ist, Rita},
+    year = {2002},
+    month = {12},
+    pages = {},
+    title = {Toward the Design Quality Evaluation of Object-Oriented Software},
+    annote = {
+        Main-32-1
+        Prove why OOP is better?
+    }
+}
+
+@ARTICLE{544352,
+    author={Basili, V.R. and Briand, L.C. and Melo, W.L.},
+    journal={IEEE Transactions on Software Engineering}, 
+    title={A validation of object-oriented design metrics as quality indicators}, 
+    year={1996},
+    volume={22},
+    number={10},
+    pages={751-761},
+    abstract={This paper presents the results of a study in which we empirically investigated the suite of object-oriented (OO) design metrics introduced in (Chidamber and Kemerer, 1994). More specifically, our goal is to assess these metrics as predictors of fault-prone classes and, therefore, determine whether they can be used as early quality indicators. This study is complementary to the work described in (Li and Henry, 1993) where the same suite of metrics had been used to assess frequencies of maintenance changes to classes. To perform our validation accurately, we collected data on the development of eight medium-sized information management systems based on identical requirements. All eight projects were developed using a sequential life cycle model, a well-known OO analysis/design method and the C++ programming language. Based on empirical and quantitative analysis, the advantages and drawbacks of these OO metrics are discussed. Several of Chidamber and Kemerer's OO metrics appear to be useful to predict class fault-proneness during the early phases of the life-cycle. Also, on our data set, they are better predictors than "traditional" code metrics, which can only be collected at a later phase of the software development processes.},
+    keywords={},
+    doi={10.1109/32.544352},
+    ISSN={1939-3520},
+    month={Oct},
+    annote = {
+        Main-32-2
+        1. Another proof why OOP is better
+        2. Software inspection as a metrics to measure program to be weather good or bad
+    }
+}
+
+@inproceedings{10.1145/253228.253367,
+    author = {Briand, Lionel and Devanbu, Prem and Melo, Walcelio},
+    title = {An Investigation into Coupling Measures for C++},
+    year = {1997},
+    isbn = {0897919149},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/253228.253367},
+    doi = {10.1145/253228.253367},
+    booktitle = {Proceedings of the 19th International Conference on Software Engineering},
+    pages = {412–421},
+    numpages = {10},
+    keywords = {coupling on object-oriented design, prediction model of fault-prone components, C++ programming language},
+    location = {Boston, Massachusetts, USA},
+    series = {ICSE '97},
+    annote = {
+        Main-32-6
+        Proof why coupling measure is a good measure of OOP system.
+    }
+}
+
+@INPROCEEDINGS{1421019,
+    author={Deissenbock, F. and Pizka, M.},
+    booktitle={13th International Workshop on Program Comprehension (IWPC'05)}, 
+    title={Concise and consistent naming [software system identifier naming]}, 
+    year={2005},
+    volume={},
+    number={},
+    pages={97-106},
+    abstract={Approximately 70% of the source code of a software system consists of identifiers. Hence, the names chosen as identifiers are of paramount importance for the readability of computer programs and therewith their comprehensibility. However, virtually every programming language allows programmers to use almost arbitrary sequences of characters as identifiers which far too often results in more or less meaningless or even misleading naming. Coding style guides address this problem but are usually limited to general and hard to enforce rules like "identifiers should be self-describing". This paper renders adequate identifier naming far more precisely. A formal model, based on bijective mappings between concepts and names, provides a solid foundation for the definition of precise rules for concise and consistent naming. The enforcement of these rules is supported by a tool that incrementally builds and maintains a complete identifier dictionary while the system is being developed. The identifier dictionary explains the language used in the software system, aids in consistent naming, and improves productivity of programmers by proposing suitable names depending on the current context.},
+    keywords={},
+    doi={10.1109/WPC.2005.14},
+    ISSN={1092-8138},
+    month={May},
+    annote = {
+      Main-12
+      Need to extend more on this article, on it ocntext and relted work of it.
+      1. As a result names chosen by one developer may not convey the expected meaning to another developer
+        Seems important, qouted multipule times in the main article
+    }
+}
+
+
+@INPROCEEDINGS{5714430,
+    author={Butler, Simon and Wermelinger, Michel and Yu, Yijun and Sharp, Helen},
+    booktitle={2010 14th European Conference on Software Maintenance and Reengineering}, 
+    title={Exploring the Influence of Identifier Names on Code Quality: An Empirical Study}, 
+    year={2010},
+    volume={},
+    number={},
+    pages={156-165},
+    abstract={Given the importance of identifier names and the value of naming conventions to program comprehension, we speculated in previous work whether a connection exists between the quality of identifier names and software quality. We found that flawed identifiers in Java classes were associated with source code found to be of low quality by static analysis. This paper extends that work in three directions. First, we show that the association also holds at the finer granularity level of Java methods. This in turn makes it possible to, secondly, apply existing method-level quality and readability metrics, and see that flawed identifiers still impact on this richer notion of code quality and comprehension. Third, we check whether the association can be used in a practical way. We adopt techniques used to evaluate medical diagnostic tests in order to identify which particular identifier naming flaws could be used as a light-weight diagnostic of potentially problematic Java source code for maintenance.},
+    keywords={},
+    doi={10.1109/CSMR.2010.27},
+    ISSN={1534-5351},
+    month={March},
+    annote = {
+        Main-10
+        Good name makes code more understandable: duh
+        Look at the papers in it's related work: It just proves that good naming is important, not relavent to my studies. 
+    }
+}
+
+@article{Arnaoudova2015LinguisticAW,
+    title={Linguistic antipatterns: what they are and how developers perceive them},
+    author={Venera Arnaoudova and Massimiliano Di Penta and Giuliano Antoniol},
+    journal={Empirical Software Engineering},
+    year={2015},
+    volume={21},
+    pages={104 - 158},
+    url={https://api.semanticscholar.org/CorpusID:16034273},
+    annote = {
+        Main-3
+        Linguistic antipatterns: inconsistent naming
+        1. Concise and consistent naming
+    }
+}
+
+@article{BINKLEY2009430,
+    title = {Identifier length and limited programmer memory},
+    journal = {Science of Computer Programming},
+    volume = {74},
+    number = {7},
+    pages = {430-445},
+    year = {2009},
+    issn = {0167-6423},
+    doi = {https://doi.org/10.1016/j.scico.2009.02.006},
+    url = {https://www.sciencedirect.com/science/article/pii/S0167642309000343},
+    author = {Dave Binkley and Dawn Lawrie and Steve Maex and Christopher Morrell},
+    keywords = {Program comprehension, Memory, Identifier names},
+    abstract = {Because early variable mnemonics were limited to as few as six to eight characters, many early programmers abbreviated concepts in their variable names. The past thirty years have seen a steady increase in permitted name length and, slowly, an increase in the actual identifier length. However, in theory names can be too long for programmers to comprehend and manipulate effectively. Most obviously, in object-oriented programs, entity naming often involves chaining of method calls and field selectors (e.g., class.firstAssignment().name.trim()). While longer names bring the potential for better comprehension through more embedded sub-words, there are practical limits to their length given limited human memory resources. The driving hypothesis behind the presented study is that names used in modern programs have reached this limit. Thus, a goal of the study is to better understand the balance between longer, more expressive names and limited programmer memory resources. Statistical models derived from an experiment involving 158 programmers of varying degrees of experience show that longer names extracted from production code take more time to process and reduce correctness in a simple recall activity. This has clear negative implications for any attempt to read, and hence comprehend or manipulate, the source code found in modern software. The experiment also evaluates the advantage of identifiers having probable ties to a programmer’s persistent memory. Combined, these results reinforce past proposals advocating the use of limited, consistent, and regular vocabulary in identifier names. In particular, good naming limits individual name length and reduces the need for specialized vocabulary.},
+    annote = {
+        Main-7
+        Long name tax memory: Suggest that we shouldn't use long names
+    }
+
+}
+
+@INPROCEEDINGS{7961503,
+    author={Beniamini, Gal and Gingichashvili, Sarah and Orbach, Alon Klein and Feitelson, Dror G.},
+    booktitle={2017 IEEE/ACM 25th International Conference on Program Comprehension (ICPC)}, 
+    title={Meaningful Identifier Names: The Case of Single-Letter Variables}, 
+    year={2017},
+    volume={},
+    number={},
+    pages={45-54},
+    abstract={It is widely accepted that variable names in computer programs should be meaningful, and that this aids program comprehension. "Meaningful" is commonly interpreted as favoring long descriptive names. However, there is at least some use of short and even single-letter names: using 'i' in loops is very common, and we show (by extracting variable names from 1000 popular github projects in 5 languages) that some other letters are also widely used. In addition, controlled experiments with different versions of the same functions (specifically, different variable names) failed to show significant differences in ability to modify the code. Finally, an online survey showed that certain letters are strongly associated with certain types and meanings. This implies that a single letter can in fact convey meaning. The conclusion from all this is that single letter variables can indeed be used beneficially in certain cases, leading to more concise code.},
+    keywords={},
+    doi={10.1109/ICPC.2017.18},
+    ISSN={},
+    month={May},    
+    annote = {
+        Main-5
+        Another work by Dror
+        Interestingly, even single-letter names may convey meaning, provided the right letter is chosen 
+    }
+}
+
+@INPROCEEDINGS{1631100,
+    author={Lawrie, D. and Morrell, C. and Feild, H. and Binkley, D.},
+    booktitle={14th IEEE International Conference on Program Comprehension (ICPC'06)}, 
+    title={What's in a Name? A Study of Identifiers}, 
+    year={2006},
+    volume={},
+    number={},
+    pages={3-12},
+    abstract={Readers of programs have two main sources of domain information: identifier names and comments. When functions are uncommented, as many are, comprehension is almost exclusively dependent on the identifier names. Assuming that writers of programs want to create quality identifiers (e.g., include relevant domain knowledge) how should they go about it? For example, do the initials of a concept name provide enough information to represent the concept? If not, and a longer identifier is needed, is an abbreviation satisfactory or does the concept need to be captured in an identifier that includes full words? Results from a study designed to investigate these questions are reported. The study involved over 100 programmers who were asked to describe twelve different functions. The functions used three different "levels" of identifiers: single letters, abbreviations, and full words. Responses allow the level of comprehension associated with the different levels to be studied. The functions include standard algorithms studied in computer science courses as well as functions extracted from production code. The results show that full word identifiers lead to the best comprehension; however, in many cases, there is no statistical difference between full words and abbreviations},
+    keywords={},
+    doi={10.1109/ICPC.2006.51},
+    ISSN={1092-8138},
+    month={June},
+    annote = {
+        Main-24
+        Lawrie et al. found that in many cases abbreviations are just as understandable as longer names
+        Single letter-abbriviation-full name
+        The experiment here can be replicated. 
+    }
+}
+
+@article{Takang1996TheEO,
+    title={The effects of comments and identifier names on program comprehensibility: an experimental investigation},
+    author={Armstrong A. Takang and Penny A. Grubb and Robert D. Macredie},
+    journal={J. Program. Lang.},
+    year={1996},
+    volume={4},
+    pages={143-167},
+    url={https://api.semanticscholar.org/CorpusID:45030378},
+    annote = {
+        Main-41
+        Abbriviated names are better
+        What's his method?
+    }
+}
+
+@INPROCEEDINGS{7884623,
+    author={Hofmeister, Johannes and Siegmund, Janet and Holt, Daniel V.},
+    booktitle={2017 IEEE 24th International Conference on Software Analysis, Evolution and Reengineering (SANER)}, 
+    title={Shorter identifier names take longer to comprehend}, 
+    year={2017},
+    volume={},
+    number={},
+    pages={217-227},
+    abstract={Developers spend the majority of their time comprehending code, a process in which identifier names play a key role. Although many identifier naming styles exist, they often lack an empirical basis and it is not quite clear whether short or long identifier names facilitate comprehension. In this paper, we investigate the effect of different identifier naming styles (letters, abbreviations, words) on program comprehension, and whether these effects arise because of their length or their semantics. We conducted an experimental study with 72 professional C# developers, who looked for defects in source-code snippets. We used a within-subjects design, such that each developer saw all three versions of identifier naming styles and we measured the time it took them to find a defect. We found that words lead to, on average, 19% faster comprehension speed compared to letters and abbreviations, but we did not find a significant difference in speed between letters and abbreviations. The results of our study suggest that defects in code are more difficult to detect when code contains only letters and abbreviations. Words as identifier names facilitate program comprehension and can help to save costs and improve software quality.},
+    keywords={},
+    doi={10.1109/SANER.2017.7884623},
+    ISSN={},
+    month={Feb},
+    annote = {
+        Main-21
+        Longer names are better
+        What's his method?
+    }
+}
+
+@inproceedings{10.1145/3196321.3196332,
+    author = {Schankin, Andrea and Berger, Annika and Holt, Daniel V. and Hofmeister, Johannes C. and Riedel, Till and Beigl, Michael},
+    title = {Descriptive Compound Identifier Names Improve Source Code Comprehension},
+    year = {2018},
+    isbn = {9781450357142},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3196321.3196332},
+    doi = {10.1145/3196321.3196332},
+    abstract = {Reading and understanding source code is a major task in software development. Code comprehension depends on the quality of code, which is impacted by code structure and identifier naming. In this paper we empirically investigated whether longer but more descriptive identifier names improve code comprehension compared to short names, as they represent useful information in more detail. In a web-based study 88 Java developers were asked to locate a semantic defect in source code snippets. With descriptive identifier names, developers spent more time in the lines of code before the actual defect occurred and changed their reading direction less often, finding the semantic defect about 14\% faster than with shorter but less descriptive identifier names. These effects disappeared when developers searched for a syntax error, i.e., when no in-depth understanding of the code was required. Interestingly, the style of identifier names had a clear impact on program comprehension for more experienced developers but not for less experienced developers.},
+    booktitle = {Proceedings of the 26th Conference on Program Comprehension},
+    pages = {31–40},
+    numpages = {10},
+    keywords = {Java developers, software quality, program comprehension, identifier names},
+    location = {Gothenburg, Sweden},
+    series = {ICPC '18},
+    annote = {
+        Main-36
+        Full names are better
+    }
+}
+
+@INPROCEEDINGS{883022,
+    author={Caprile and Tonella},
+    booktitle={Proceedings 2000 International Conference on Software Maintenance}, 
+    title={Restructuring program identifier names}, 
+    year={2000},
+    volume={},
+    number={},
+    pages={97-107},
+    abstract={The identifiers chosen by programmers as entity names contain valuable information. They are often the starting point for the program understanding activities, especially when high level views, like the call graph, are available. An approach for the restructuring of program identifier names is proposed, aimed at improving their meaningfulness. It considers two forms of standardization, associated respectively to the lexicon of the composing terms and to the syntax of their arrangement. Automatic and semiautomatic techniques are described which can help the restructuring intervention. Their application to a real world case study is also presented.},
+    keywords={},
+    doi={10.1109/ICSM.2000.883022},
+    ISSN={1063-6773},
+    month={Oct},
+    annote = {
+        Main-11
+        Standarize variable names
+        I can use his way of naming
+    }
+}
+
+@inproceedings{10.1145/1985441.1985471,
+    author = {Binkley, Dave and Hearn, Matthew and Lawrie, Dawn},
+    title = {Improving Identifier Informativeness Using Part of Speech Information},
+    year = {2011},
+    isbn = {9781450305747},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/1985441.1985471},
+    doi = {10.1145/1985441.1985471},
+    abstract = {Recent software development tools have exploited the mining of natural language information found within software and its supporting documentation. To make the most of this information, researchers have drawn upon the work of the natural language processing community for tools and techniques. One such tool provides part-of-speech information, which finds application in improving the searching of software repositories and extracting domain information found in identifiers.Unfortunately, the natural language found is software differs from that found in standard prose. This difference potentially limits the effectiveness of off-the-shelf tools. An empirical investigation finds that with minimal guidance an existing tagger was correct 88\% of the time when tagging the words found in source code identifiers. The investigation then uses the improved part-of-speech information to tag a large corpus of over 145,000 structure-field names. From patterns in the tags several rules emerge that seek to understand past usage and to improve future naming.},
+    booktitle = {Proceedings of the 8th Working Conference on Mining Software Repositories},
+    pages = {203–206},
+    numpages = {4},
+    keywords = {identifier analysis, program comprehension, natural language processing},
+    location = {Waikiki, Honolulu, HI, USA},
+    series = {MSR '11},
+    annote = {
+        Main-6
+        This one doesn't really fit here: It is talking about how using POS information can improve "AI tools' understanding for the code."
+    }
+}
+
+
+@article{Raychev2015PredictingPP,
+    title={Predicting Program Properties from "Big Code"},
+    author={Veselin Raychev and Martin T. Vechev and Andreas Krause},
+    journal={ACM SIGPLAN Notices},
+    year={2015},
+    volume={50},
+    pages={111 - 124},
+    url={https://api.semanticscholar.org/CorpusID:14571254},
+    annote ={
+        Main-31
+        Code auto complete
+        Raychev used machine learning on “big code” to predict variable names, achieving 62 percent accuracy [31],
+        and Alon et al. exploit the code structure to predict method names [2].
+    }
+}
+
+@article{10.1007/s10664-019-09751-4,
+    author = {Fakhoury, Sarah and Roy, Devjeet and Ma, Yuzhan and Arnaoudova, Venera and Adesope, Olusola},
+    title = {Measuring the Impact of Lexical and Structural Inconsistencies on Developers’ Cognitive Load during Bug Localization},
+    year = {2020},
+    issue_date = {May 2020},
+    publisher = {Kluwer Academic Publishers},
+    address = {USA},
+    volume = {25},
+    number = {3},
+    issn = {1382-3256},
+    url = {https://doi.org/10.1007/s10664-019-09751-4},
+    doi = {10.1007/s10664-019-09751-4},
+    abstract = {A large portion of the cost of any software lies in the time spent by developers in understanding a program’s source code before any changes can be undertaken. Measuring program comprehension is not a trivial task. In fact, different studies use self-reported and various psycho-physiological measures as proxies. In this research, we propose a methodology using functional Near Infrared Spectroscopy (fNIRS) and eye tracking devices as an objective measure of program comprehension that allows researchers to conduct studies in environments close to real world settings, at identifier level of granularity. We validate our methodology and apply it to study the impact of lexical, structural, and readability issues on developers’ cognitive load during bug localization tasks. Our study involves 25 undergraduate and graduate students and 21 metrics. Results show that the existence of lexical inconsistencies in the source code significantly increases the cognitive load experienced by participants not only on identifiers involved in the inconsistencies but also throughout the entire code snippet. We did not find statistical evidence that structural inconsistencies increase the average cognitive load that participants experience, however, both types of inconsistencies result in lower performance in terms of time and success rate. Finally, we observe that self-reported task difficulty, cognitive load, and fixation duration do not correlate and appear to be measuring different aspects of task difficulty.},
+    journal = {Empirical Softw. Engg.},
+    month = {may},
+    pages = {2140–2178},
+    numpages = {39},
+    keywords = {Linguistic Antipatterns, Readability, fNIRS, Biometrics, Program comprehension, Cognitive load},
+    annote = {
+        Main-13
+        Explain why linguistic Anti-pattern is bad from Cognitive point of view. 
+        Fakhoury et al. combined the fNIRS brain-imaging technique with eye tracking to show that linguistic anti-patterns in the code correlate with cognitive load as measured directly in the brain.
+    }
+}

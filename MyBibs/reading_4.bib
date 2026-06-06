@@ -1,0 +1,74 @@
+Now we have selected several questions to answer, we are starting to phrase the questions. 
+2024. Jan. 10
+I found a intereting way to phrase the questions without giving away the word. Simply search for the dictionary definition of the word. 
+A better thought: ask ChatGpt. It is good at such tasks.
+
+
+2024. Jan. 19
+now we are writting the passive part of the survey, what should be our method?
+I can think of some: 
+1.1. give enxamples: how the function is called
+1.2. give how the function is implemented if possible (to not leak information)
+1.3. give them the api (the input is xx and the output is xxx)
+2.1. use picture to convey ideas/actions
+2.2. use picture to explain what would happen if you call this function. 
+What is the objective here? Do I want people to answer one of the two ways I thought of? Or do I want people to name the function based on the functionality? If the latter, then probably do as above, nutrally describe the functionality of the function, and then give examples. But in that case how do we compare synonyms? I guess the open questions are for suprises, maybe people will give other synonyms. But what should be confined? What if they give even different structures of naming (MPM)? how do we evaluate then? I guess give multi-level of limits and ask for Dror's opinion. 
+What are the levels?
+1. completely open questions, users just need to give name for functions that can preform such tasks. 
+    - this is probably the most loose bound we can give, at least we need to confine how will this fucntion be called, what is the function's api. 
+2. confine to phrase: fix the structure of the answer, leave a blank and ask them to fill in the blank. 
+
+So far I decide to use:
+1. a code snippet, (how to call this function/ how this function is implemented)
+2. drawings: from ipad or from ai generating
+
+2024. Feb. 1
+Dror mentioned the idea that There are four kinds of concept, universal, optional, rare, alternative. We kind of have to ask the quetsion so that the word we are testing will be the universal concept. 
+Now I am on to MPM, I plan to just add 4 or this kind, and also I wish that I can add 2 - 3 "missing concept" catagory. 
+Dror once asked:" what are something new that is added when you add the question?" And I feel like I must select 4 kinds of MPM for the four spot I have. 
+
+Also reminder, we still haven't decided on the background check part, on what background should we check. If have time I should start to make a list on things we need to check. 
+
+2024. Feb. 3
+There is one thing we need to do now: determine what background check should be in the first part of the survey.
+
+So far we can think of:
+English proficiency: native?
+1. can you watch movies withouot 
+2. how many hours a day
+Chinese profiencey
+Do you know other language
+Experience as programmer (excluding studies)
+have you work in an international company
+sex: male female other/prefer not to say
+age
+Where do you live, where did you grow up
+
+Dror: put background at the end
+
+Chinese version, ask someone to check for me. 
+
+how to collect result? online forumn
+
+randomize questions on different levels
+
+translate to chinese
+
+2024. Feb. 15
+There is one thing to consider in the survey:
+For passive question, there are a few possiblities:
+Catagory one
+This is a bad and not acceptable name
+This is a bad but acceptable name
+This is a not good not bad (mediocore) acceptable name
+This is a good (and acceptable)
+Catagory two (fail safe)
+They are all good names but if I have to pick one I would prefer this. 
+They are all bad names but I would prefer this
+Catagory three
+I don't know this word. 
+
+I don't want to stuff my survey with too much options. So I am thinking: Catagory one essentially have two metrics: bad-mid-good vs acceptable/not acceotable. I want to capture the acceptable/not accpetable difference. inside acceptable, there is good-mid-bad. and not acceptable is for sure bad. so eventually we have four options. So I could display all four, or do three? in side acceptable: good+mid vs. bad? or good vs. mid+bad? maybe we can draw line at good vs. mid.bad, because acceptable means it's already not that bad. 
+
+2024.03.17
+I am thinking about how to make a prompt that will make chatGPT start to sound more like a chinese. I realize that the longer the prompt, the better how chatgpt mimics a chinese. 

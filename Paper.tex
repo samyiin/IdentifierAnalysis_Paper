@@ -1,0 +1,1010 @@
+\documentclass[11pt, a4paper]{article} % Journals use 'article'
+
+% --- Language Support ---
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC} 
+
+% --- Essential Scientific Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts} % Math symbols
+\usepackage{graphicx}                   % Figures
+\usepackage{booktabs}                   % Professional tables
+\usepackage{longtable}                  % Multi-page tables
+\usepackage{geometry}                   % Page margins
+\geometry{margin=1in}                   % Standard journal margin
+\usepackage{float}                      % Better figure placement
+\usepackage{hyperref}                   % Clickable links
+\usepackage{enumitem}                   % Better lists
+\usepackage{pdflscape}                  % Landscape pages
+\usepackage[strings]{underscore}        % Handle underscores in text
+
+% --- Bibliography ---
+% Note: Many journals prefer 'natbib', but if you prefer Biblatex/Biber:
+\usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
+\addbibresource{MyBibs/literatures.bib}
+
+% --- Author/Affiliation Setup ---
+% This makes it easy to add multiple authors and affiliations
+\usepackage{authblk} 
+
+% --- Remove Thesis-specific styles ---
+% We let the 'article' class handle section sizes unless the journal provides a .cls file
+
+% --- Drafting Commands (Hidden for final) ---
+\newcommand{\dror}[1]{} % Becomes invisible
+\newcommand{\sam}[1]{}  % Becomes invisible
+
+
+% ==========================================================
+\begin{document}
+
+\title{Comparing Identifier Naming Practices Between Chinese and American Developers}
+
+\author[1]{Hsin-Chun Yin}
+\author[1]{Dror G. Feitelson}
+\affil[1]{The Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+Identifiers act as the narrative backbone of software, yet they are rarely analyzed as artifacts of human language. This study investigates whether the linguistic background of a developer—specifically the typological differences between English and Mandarin Chinese—systematically influences naming practices. By combining large-scale mining of GitHub repositories with a targeted cognitive survey, we compare the coding styles of native American and Chinese developers. The results provide strong evidence of linguistic transfer: Chinese developers frequently omit morphological markers for plurality and past tense, mirroring the grammatical constraints of their native tongue. Additionally, we identify a distinct divergence in lexical economy, where Chinese developers demonstrate a preference for brevity and abbreviations, while American developers favor more verbose, formal descriptions. These findings suggest that source code is not a linguistically neutral medium but is instead shaped by the distinct ``dialects'' and cognitive habits of its authors.
+\end{abstract}
+
+\section{Introduction}
+
+Identifiers—the names assigned to variables, functions, and classes—constitute the semantic fabric of source code. Comprising approximately 70\% of the text in a typical program \cite{Deissenboech-conciseAndConsistentNaming}, identifiers act as the narrative backbone of software. For developers tasked with maintenance and debugging, well-chosen identifiers are the most critical form of documentation, frequently valued over formal comments \cite{Salviulo-Comprehension, Osman-Comprehension}. The clarity of these names is a primary determinant of program comprehension and bug prevention.
+
+However, naming is not a purely technical exercise; it is an intrinsically human act of communication, abstraction, and categorization. As software development becomes an increasingly distributed global enterprise, codebases are authored by individuals from diverse linguistic backgrounds. This reality raises a fundamental yet unexplored question: \textit{how do the languages we speak shape the code we write?}
+
+The theory of \textit{linguistic relativity} posits that the grammatical and semantic structures of a native language influence its speakers' perception and categorization of the world \cite{Lucy-LinguisticRelativityReview}. While strong determinism has been largely discarded, substantial evidence supports the view that language biases habitual patterns of thought \cite{boroditsky-LinguisticRelativity}. For instance, differences in grammatical gender or number systems have been shown to affect cognitive processing in non-linguistic tasks \cite{relativity-number}. Programming, which requires the formalization of abstract concepts, represents a fertile domain for these linguistic influences to manifest.
+
+Despite the intuitive link between natural language and coding style, there is a distinct gap in empirical research investigating the impact of native language on identifier naming. This paper addresses that gap through a mixed-methods comparative study of two linguistically distinct groups: native Mandarin Chinese speakers and native American English speakers. By analyzing naming choices in Python—a language selected for its proximity to natural language—we seek to uncover systematic differences in coding style driven by linguistic background.
+
+\section{Related Work and Theoretical Background}
+
+\subsection{The Critical Role of Identifier Naming}
+Identifier naming is central to software quality. Empirical studies consistently demonstrate that developers rely on meaningful names to decode program logic \cite{Salviulo-Comprehension, Osman-Comprehension, Liu-Comprehension}. Well-chosen identifiers significantly enhance comprehension \cite{Gellenbeck-Comprehension, Blinman-Comprehension, Dror-Comprehension}, whereas poor naming conventions can obscure intent and increase cognitive load.
+
+Prior research has categorized naming practices by developer experience, noting that experts tend to use longer, more descriptive identifiers \cite{Dror-HowDevChoseName, Dror-ReproducingHowDev}. However, the variable of language background remains underexplored. Initial findings suggest that non-native English speakers may select suboptimal identifiers due to limited access to nuanced semantic connotations \cite{Dror-HowDevChoseName}, but systematic comparisons of structural influence are lacking.
+
+\subsection{Linguistic Relativity and Typological Divergence}
+
+The theory of linguistic relativity posits that the grammatical and semantic structures of a native language influence its speakers' perception and categorization of the world \cite{boroditsky-LinguisticRelativity, Lucy-LinguisticRelativityReview}. If language indeed shapes habitual thought, it stands to reason that the act of naming in software—an exercise in abstraction and definition—may be susceptible to these linguistic biases. To investigate this connection, we utilize the World Atlas of Language Structures (WALS) to identify specific typological divergences between Mandarin and English that are likely to manifest in source code.
+
+One significant structural difference lies in the concept of plurality. English typically requires obligatory plural marking on nouns (e.g., adding \textit{-s}) \cite{wals-34-pluralNoun}. In contrast, Mandarin nouns are generally number-neutral, with quantity inferred from context or indicated via specific classifiers rather than morphological changes. As illustrated in the table below, while English modifies the noun itself to indicate number, Mandarin modifies the pre-nominal phrase.
+
+\begin{center}
+\begin{tabular}{cc|cc}
+\toprule
+\multicolumn{2}{c|}{\textbf{English}} & \multicolumn{2}{c}{\textbf{Mandarin}} \\
+\midrule
+one & dog & 一隻 & 狗 (one classifier dog) \\
+three & \textit{dogs} & 三隻 & 狗 (three classifier dog) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second critical divergence appears in genitive (possessive) constructions. English offers flexibility, permitting both inflectional possession (``John's book'') and prepositional possession (``book of John''). Mandarin, however, strictly enforces a [Possessor] $\to$ [Particle] $\to$ [Noun] structure (e.g., 约翰 的 书), lacking an equivalent to the English prepositional "of" construction \cite{wals-86-Genetive-Noun}. These grammatical constraints—Mandarin's number neutrality and its fixed possessive word order—provide specific, testable variables for analyzing how native language may unconsciously shape the structure of identifier names.
+
+\subsection{Naming Conventions and Statistical Properties}
+Beyond semantic content, the structural form of identifiers has been widely studied. Research on naming conventions (camelCase vs. snake\_case) suggests that while camelCase may aid novice comprehension, snake\_case supports faster reading for experts \cite{Binkley-camelCaseSnake_case, Binkley-identifierStyleComprehension}. Furthermore, statistical analyses have shown that identifier distributions follow Zipf’s Law, exhibiting properties similar to natural language text \cite{Dror-ZipfLaw, zipf_psycho-biology_1935}. This study extends these analyses by comparing how these statistical properties (e.g., identifier length, lexical density) vary across linguistic groups.
+
+\section{Research Questions}
+
+This study is guided by two primary research objectives, designed to isolate specific linguistic behaviors and broader structural trends.
+
+\vspace{2mm}
+\noindent \textbf{RQ1: Do specific linguistic differences between Mandarin and English lead to systematic differences in identifier naming practices?}
+We hypothesize that the grammatical constraints of a developer's native language will influence their naming choices in the following areas:
+
+\begin{enumerate}[label=\textbf{RQ1.\arabic*}, leftmargin=*]
+    \item \textbf{Plurality:} Given that Mandarin lacks obligatory nominal plural marking, are Chinese developers less likely to use plural forms in identifiers (e.g., \texttt{dog\_list} vs. \texttt{dogs})? Conversely, do they employ collective or classifier-like terms more frequently?
+    
+    \item \textbf{Question Formation (Booleans):} Mandarin employs different word orders and often omits copulas (e.g., ``is''). We investigate if this leads to different patterns for boolean variables (e.g., \texttt{screen\_off} vs. \texttt{is\_screen\_off}).
+    
+    \item \textbf{Verb Inflection:} Mandarin lacks morphological markers for tense and subject-verb agreement. We examine if Chinese developers are less likely to use third-person singulars (e.g., \texttt{runs}) or past-tense forms (e.g., \texttt{processed}) in their identifiers.
+    
+    \item \textbf{Genitive Constructions:} As Mandarin strictly uses a possessor-first structure, we analyze if Chinese developers favor possessor-first identifiers (e.g., \texttt{user\_name}) over prepositional structures (e.g., \texttt{name\_of\_user}).
+\end{enumerate}
+
+\vspace{2mm}
+\noindent \textbf{RQ2: Are there broader structural and stylistic differences in naming practices between the two groups?}
+Beyond specific grammatical features, we investigate general stylometric differences:
+
+\begin{enumerate}[label=\textbf{RQ2.\arabic*}, leftmargin=*]
+    \item \textbf{Conventions:} Differences in the adoption of camelCase, snake\_case, or Hungarian notation.
+    \item \textbf{Identifier Length:} Analysis of length across three dimensions: total character count, number of constituent hardwords, and average length per hardword.
+    \item \textbf{Lexical Composition:} The distribution of dictionary words, abbreviations, single letters, and numeric digits.
+    \item \textbf{Zipfian Distribution:} Differences in the frequency-rank distribution of identifiers, indicating potential divergence in ``Linguistic Economy'' \cite{Dorin-LinguisticEconomy}.
+\end{enumerate}
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{overview}
+
+To investigate the research questions, we employed a mixed-methods approach combining large-scale static analysis of source code with a targeted survey. This dual-pronged strategy allowed us to quantify observable naming patterns while probing the underlying linguistic mechanisms that are less discernible in raw code. First, we curated a dataset of Python repositories from GitHub to analyze identifier naming conventions across developers from China and the United States. This analysis targeted language-specific features—such as subject-object ordering and verb tense markings—alongside universal metrics like identifier length. Second, to validate these empirical findings and explore specific psycholinguistic phenomena (e.g., nominal plural marking and genitive constructions), we conducted a survey of developers from both linguistic backgrounds. The following sections detail the data collection, processing pipeline, and analytical frameworks employed.
+
+\subsection{GitHub Data Construction}
+\label{sec:github_data}
+
+The quantitative phase of our research relied on a static analysis of Python repositories. We constructed a controlled corpus to isolate and compare naming practices between native English speakers and native Mandarin speakers.
+
+\subsubsection{Cohort Identification and Data Collection}
+\label{sec:data_collection}
+
+\paragraph{Developer Filtering Pipeline}
+Establishing comparable cohorts was critical to the validity of the linguistic comparison. We utilized the GitHub API to identify users contributing to original Python projects (excluding forks and mirrors) of moderate size and activity. From this initial pool, we applied a multi-stage filtering process:
+
+\begin{enumerate}
+    \item \textbf{Location Resolution:} We processed free-form location data from user profiles using a custom classifier\footnote{\url{https://github.com/samyiin/IdentifyCountry.git}} that's based on\footnote{\url{https://geopy.readthedocs.io/en/stable/}} to map strings to specific countries.
+    \item \textbf{Cohort Verification:} To ensure linguistic representativeness, we verified the native language of the developers. For the U.S. cohort ($n=276$), we confirmed native English proficiency via direct email verification. For the China cohort ($n=300$), we inferred native Mandarin proficiency based on geolocation, a standard approximation in large-scale software mining.
+\end{enumerate}
+
+
+\paragraph{Identifier Extraction}
+For the 576 identified developers, we harvested all public Python repositories. We developed a custom extraction tool\footnote{\url{https://github.com/samyiin/PythonIdentifierExtractor.git}} to parse the Abstract Syntax Tree (AST) and retrieve identifiers enriched with metadata. For every extracted token, the tool records the identifier name, syntactic role (e.g., variable, class, function), and structural context (e.g., nesting depth, enclosing block). 
+
+\subsubsection{Analytical Framework}
+\label{sec:analysis_methods}
+
+\paragraph{User-Level Macro-Averaging}
+Activity levels on GitHub follow a long-tail distribution, where a minority of developers contribute a disproportionate volume of code. To prevent these prolific contributors from skewing the linguistic analysis, we applied user-level balancing. We calculated statistics for each user individually and reported the macro-average across users, ensuring that each developer contributed equally to the final metrics.
+
+\paragraph{Identifier Decomposition}
+To analyze naming conventions, identifiers must be segmented into their constituent linguistic units\footnote{\url{https://github.com/samyiin/IdentifierNameNormalization.git}}. We adopted the taxonomy proposed by Lawrie et al.~\cite{Lawrie-Codequality2007a}:
+\begin{itemize}
+    \item \textbf{Hardwords:} Syntactically delineated substrings (e.g., in \texttt{hashtable\_entry}, the hardwords are \texttt{hashtable} and \texttt{entry}).
+    \item \textbf{Softwords:} The conceptual semantic units comprising a hardword (e.g., \texttt{hashtable} decomposes into \texttt{hash} and \texttt{table}).
+\end{itemize}
+
+\paragraph{Syntactic and Lexical Analysis}
+We employed Natural Language Processing (NLP) techniques to reconstruct the grammatical structure of identifiers:
+\begin{itemize}
+    \item \textbf{POS Tagging:} To determine the part-of-speech for softwords (e.g., identifying plural nouns), we utilized the NLTK WordNet interface. To minimize noise, tags were assigned only when the top three \texttt{wordnet.synsets} yielded consensus.
+    \item \textbf{Dependency Parsing:} We analyzed internal grammatical relationships (e.g., possessive structures) using \textit{spaCy}. Following Binkley et al.~\cite{Binkley-POS}, we injected identifiers into a syntactic template prior to parsing. We utilized the \textit{List Item Template} (\texttt{-- <split field name>}), which has been shown to optimize parsing accuracy for code identifiers.
+    \item \textbf{Word Frequency Benchmarking:} To contrast developer vocabulary with general English usage, we utilized the \texttt{wordfreq} library~\cite{wordfreq-software}, which aggregates frequency data from diverse corpora such as Wikipedia and Google Books.
+\end{itemize}
+
+\paragraph{Classification Pipeline}
+We implemented a tiered classification strategy to categorize softwords and identifiers:
+\begin{itemize}
+    \item \textbf{Rule-Based:} Deterministic algorithms handled structural conventions (e.g., \texttt{snake\_case} detection) and numeric literals.
+    \item \textbf{Dictionary-Based:} We validated standard English terms and reserved programming keywords using lookup tables against curated dictionaries\footnote{\url{https://github.com/samyiin/EnglishDictionary.git}}.
+    \item \textbf{LLM-Based Semantic Parsing:} For complex disambiguation tasks—such as splitting concatenated hardwords or resolving ambiguous abbreviations—we leveraged a Large Language Model (LLM). This component\footnote{\url{https://github.com/samyiin/IdentifierNameNormalization.git}} acts as a semantic parser, processing tokens that fail heuristic filtering to balance computational efficiency with semantic accuracy.
+\end{itemize}
+
+\subsection{Survey Methodology}
+
+To complement the findings from our code analysis, we conducted a targeted survey designed to capture specific linguistic features—such as nominal plural marking and genitive constructions—that are often ambiguous or unobservable in static code repositories. This approach allowed us to validate quantitative patterns with qualitative intent data.
+
+\subsubsection{Survey Design}
+\label{section:SurveyDesign}
+
+The survey instrument was developed through an iterative pilot process. While initial exploratory phases examined a broad spectrum of linguistic influences, the final design focused on features that demonstrated significant divergence between native Chinese and native English speakers.
+
+The final survey consisted of 12 questions distributed across three simulated programming scenarios:
+\begin{enumerate}
+    \item \textbf{Minesweeper Game:} Logic for cell states and grid management.
+    \item \textbf{Social Media Platform:} User interactions similar to Instagram or Facebook.
+    \item \textbf{Online Video Platform:} Content management similar to YouTube.
+\end{enumerate}
+
+\paragraph{Eliciting Linguistic Features}
+Questions were designed to probe multiple linguistic dimensions simultaneously. For example, participants were asked to name a variable representing the state of a specific cell in Minesweeper. This context naturally elicits interrogative or state-based identifiers, allowing us to analyze: Syntactic Ordering: Inverted constructions (e.g., \texttt{is\_cell\_flagged}) vs.\ canonical ordering (\texttt{cell\_is\_flagged}).
+
+\paragraph{Mitigating Accessibility Bias}
+Following Feitelson et al.\ \cite{Dror-HowDevChoseName}, we structured the survey to minimize ``accessibility bias,'' where the phrasing of a prompt primes the respondent's answer. To achieve this: We avoided presenting specific word sequences. Contexts were broken into short, atomic sentences to minimize the suggestion of a preferred syntactic order. Also, prompts involving collections deliberately used singular phrasing (e.g., ``for each item'') to avoid biasing respondents toward plural morphological forms.
+
+Furthermore, referencing the emoji-based study by \cite{Dror-UsingEnmoji}, we recognized that strict closed-ended questions can artificially reduce response variety. However, total open-endedness yields unstructured data that is difficult to quantify. Therefore we combine open questions and multiple choice questions to balance analytical precision with natural variation. 
+
+\subsubsection{Data Collection and Demographics}
+\label{section:SurveyRecruit}
+
+\paragraph{Recruitment and Distribution}
+Participants were recruited from two distinct linguistic cohorts:
+\begin{itemize}
+    \item \textbf{China:} Distributed via Tencent Survey, utilizing professional developer social networks. Participants received compensation of approximately \$3 USD.
+    \item \textbf{United States:} Administered via Google Forms and recruited through the Prolific research panel to ensure a verified developer demographic.
+\end{itemize}
+We verified that all respondents were native speakers residing in their respective home countries.
+
+\paragraph{Participant Demographics}
+We collected 407 valid responses: 215 from U.S. developers and 192 from Chinese developers. Demographic distributions—including country of residence, gender, age, and years of professional experience—are presented in Figures~\ref{fig:survey_country_distribution} through \ref{fig:Experience_Distribution_Comparison}.
+
+Critically, the two cohorts exhibited broadly comparable distributions in terms of age and professional seniority. This demographic alignment minimizes the risk that observed differences in naming practices are artifacts of experience levels (e.g., seniority bias) rather than linguistic influence.
+
+\begin{figure}[htbp]
+    \centering
+    % 
+    \includegraphics[width=0.7\textwidth]{Graphs/survey_country_distribution.pdf}
+    \caption{Distribution of participants by country of residence.}
+    \label{fig:survey_country_distribution}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % 
+    \includegraphics[width=0.7\textwidth]{Graphs/Age_Distribution_Comparison.pdf}
+    \caption{Comparison of age distribution between cohorts.}
+    \label{fig:Age_Distribution_Comparison}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % 
+    \includegraphics[width=0.7\textwidth]{Graphs/Gender_distribution_comparison.pdf}
+    \caption{Comparison of gender composition between cohorts.}
+    \label{fig:Gender_distionbution_comparison}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % 
+    \includegraphics[width=0.7\textwidth]{Graphs/Experience_Distribution_Comparison.pdf}
+    \caption{Comparison of professional experience years between cohorts.}
+    \label{fig:Experience_Distribution_Comparison}
+\end{figure}
+
+\paragraph{Linguistic Analysis Tools}
+To benchmark the vocabulary observed in identifiers against standard linguistic norms, we utilized the \texttt{wordfreq} Python library \cite{wordfreq-software}. This tool provides robust frequency estimates by aggregating data from diverse large-scale corpora, including Google Books, Wikipedia, and subtitles. This enabled us to normalize the frequency of specific identifiers in our dataset against their baseline probability in general English usage.
+
+\subsubsection{Data Preprocessing and Analysis Strategy}
+\label{section:surveyAnalysis}
+
+\paragraph{Data Curation and Normalization}
+Prior to analysis, the raw survey data underwent a rigorous cleaning and normalization process. We first filtered the dataset to exclude nonsensical or irrelevant responses. Subsequently, we normalized the remaining entries to ensure formatting consistency. This involved stripping extraneous syntactic elements—such as type declarations (e.g., \texttt{int isVideoPlaying}), boolean operators (e.g., \texttt{== False}), and non-English characters—to isolate the core identifiers (e.g., \texttt{isVideoPlaying}) required for linguistic analysis.
+
+\paragraph{Linguistic and Grammatical Standardization}
+To perform quantitative analysis on the open-ended responses, we developed a schema to standardize free-text identifiers. We adopted and extended the conceptual mapping approach proposed by Feitelson et al.~\cite{Dror-HowDevChoseName}. While their methodology links words to underlying semantic meanings to analyze naming trends, our approach introduces a second dimension: \textit{grammatical function}.
+
+We implemented a two-stage mapping process designed to capture both semantic and morphological nuances:
+
+\begin{itemize}
+    \item \textbf{Morphological Concept Mapping:} In the first step, words are mapped to a conceptual form while strictly preserving morphological distinctions. Unlike traditional conceptual mapping, which might unify \texttt{coordinate} and \texttt{coordinates} under a single tag, we assign distinct tags (e.g., \texttt{<coordinate>} vs.\ \texttt{<coordinates>}). This granularity is essential for supporting the subsequent analysis of grammatical structure.
+
+    \item \textbf{Grammatical Role Assignment:} In the second step, the conceptual forms are mapped to specific grammatical roles. For example, \texttt{<coordinate>} is classified as \texttt{<singular\_noun>} and \texttt{<coordinates>} as \texttt{<plural\_noun>}.
+\end{itemize}
+
+This hierarchical structure allows us to adjust the granularity of our analysis based on the specific requirements of each Research Question (RQ). For RQs focused on pluralization, we retain the distinction between singular and plural forms. Conversely, for RQs analyzing genitive constructions, we abstract away from number to focus solely on syntactic function, treating both \texttt{comment} and \texttt{comments} as equivalent possessed nouns.
+
+\subsection{Statistical Methodology}
+\label{sec:methodology}
+
+To rigorously evaluate the differences in identifier naming practices between Chinese and American developers, we adopted a dual approach focusing on both statistical significance and practical effect size. This ensures that observed differences are not only distinguishable from random noise but also of sufficient magnitude to have real-world implications for software engineering.
+
+\subsubsection{Quantifying Differences (Effect Size)}
+To capture the magnitude of divergence between the two cohorts, we utilized two complementary metrics: \textit{Relative Percentage Change} and \textit{Symmetric Difference}.
+
+\paragraph{Relative Percentage Change}
+We utilized the American developer data as a baseline to contextualize the naming practices of Chinese developers. This metric indicates the directional shift relative to the standard English baseline:
+\begin{equation}
+\label{eq:pct_change}
+\Delta_{\text{rel}} = \frac{\text{Value}_{\text{China}} - \text{Value}_{\text{USA}}}{\text{Value}_{\text{USA}}}
+\end{equation}
+
+\paragraph{Symmetric Difference}
+To provide a direction-agnostic measure of divergence, we calculated the symmetric difference (also known as the relative percent difference). This treats both cohorts equally, quantifying the absolute difference relative to their mean:
+\begin{equation}
+\label{eq:sym_diff}
+\Delta_{\text{sym}} = \frac{|\text{Value}_{\text{China}} - \text{Value}_{\text{USA}}|}{0.5 \times (\text{Value}_{\text{China}} + \text{Value}_{\text{USA}})}
+\end{equation}
+
+\subsubsection{Statistical Inference}
+\label{subsec:inference}
+
+We assessed statistical significance using non-parametric permutation tests. This approach avoids assumptions regarding the underlying distribution of linguistic features in source code (e.g., normality), which is particularly important for categorical data such as abbreviation usage.
+
+For each linguistic feature, the null hypothesis ($H_0$) posits that there is no difference in usage frequency between native Chinese and native English speakers. To test this, we:
+\begin{enumerate}
+    \item Calculated the observed difference in proportions (or means) between the actual country groups.
+    \item Generated an empirical null distribution by randomly permuting the country labels across all participants $N$ times (simulating a scenario where group assignment is irrelevant).
+    \item Recalculated the test statistic for each permutation.
+\end{enumerate}
+
+The $p$-value was derived as the proportion of permuted test statistics that were at least as extreme as the observed statistic:
+\begin{equation}
+\label{eq:p_value}
+p = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}(|t_{\text{perm}}^{(i)}| \geq |t_{\text{obs}}|)
+\end{equation}
+where $\mathbb{I}$ is the indicator function, $t_{\text{perm}}$ is the statistic from randomized data, and $t_{\text{obs}}$ is the observed statistic.
+
+\subsubsection{Interpretability and Multiple Comparisons}
+\label{subsec:comparisons}
+
+Our analysis distinguishes between statistical significance (probability of the effect) and practical significance (magnitude of the effect). Given the large sample sizes often available in software repository mining, trivial differences can yield statistically significant $p$-values. Therefore, we also include qualitative comparison between Americans and Chinese.
+
+Regarding multiple hypothesis testing, we report exact $p$-values without formal corrections (e.g., Bonferroni or FDR). This decision relies on three methodological grounds:
+\begin{itemize}
+    \item \textbf{Confirmatory Nature:} Our hypotheses are not exploratory "fishing expeditions" but are formulated \textit{a priori} based on established linguistic typology (differences between Mandarin and English).
+    \item \textbf{Conceptual Coherence:} The sub-questions function as operationalizations of overarching research themes rather than independent, isolated statistical inquiries.
+    \item \textbf{Statistical Power:} Traditional corrections assume independence between tests. Applying them to linguistically correlated features would overly penalize the analysis, increasing Type II errors and potentially obscuring meaningful patterns consistent with linguistic theory.
+\end{itemize}
+Consequently, results are interpreted based on the consistency of patterns and alignment with theoretical expectations rather than binary significance thresholds alone.
+
+\section{Results}
+
+\subsection{Plural Expressions in Practice}
+\subsubsection{Theoretical Background and Motivation}
+The typological differences between Mandarin Chinese and English regarding number marking provide a compelling lens for investigating how a developer's native language influences programming practice. In English, nominal plural marking is grammatically mandated for count nouns, typically via the \emph{-s} suffix (e.g., ``book'' vs. ``books''). In contrast, Mandarin nouns are generally number-neutral; plurality is typically inferred from context or indicated via optional markers rather than morphological changes to the noun itself \cite{wals-34-pluralNoun}.
+
+Given this divergence, we investigate whether native Mandarin speakers are less likely to use plural forms in identifier names (e.g., \texttt{array\_of\_dog} instead of \texttt{array\_of\_dogs}). We address this through a dual-methodology approach: a large-scale archival analysis of GitHub repositories and a controlled naming survey.
+
+\subsubsection{GitHub Analysis}
+
+\paragraph{Methodology}
+To assess naming patterns in the wild, we analyzed a corpus of identifiers authored by developers from the USA and China. Noun-based identifiers were extracted and classified as singular or plural using the WordNet lexical database via the NLTK library. An identifier was marked as plural if its constituent noun utilized plural morphology. We then calculated the proportion of plural usage across both cohorts to identify systematic naming variances.
+
+\paragraph{Results}
+Table~\ref{tab:plural_nouns_github} summarizes the usage of nominal plural markings. We observed a lower frequency of pluralization among Chinese developers ($15.59\%$) compared to American developers ($16.80\%$).
+
+\begin{table}[ht]
+\scriptsize
+\centering
+\caption{Nominal plural marking in GitHub identifiers: USA vs. China.}
+\label{tab:plural_nouns_github}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} & \multicolumn{2}{c}{\textbf{China}} & & \\
+\textbf{Category} & \textbf{Sample Size} & \textbf{\%} & \textbf{Sample Size} & \textbf{\%} & \textbf{\% Change} & \textbf{\textit{p}-value} \\
+\midrule
+Plural Marking & 204,275 & 16.80\% & 171,820 & 15.59\% & --7.20\% & 0.0564 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The observed relative decrease of $7.20\%$ ($p = 0.0564$) suggests a trend where Chinese-speaking programmers are less likely to employ plural forms. While the \textit{p}-value sits just above the traditional $0.05$ threshold, the consistency of the trend across a massive sample size ($N > 370,000$) warrants further investigation via controlled experimentation.
+
+\subsubsection{Survey Experiment}
+
+\paragraph{Methodology}
+To isolate the linguistic effect from project-specific naming conventions, we conducted a survey where participants named variables for three distinct scenarios: \emph{Minesweeper} (storing coordinate tuples), \emph{Social Media} (storing user followers), and \emph{Video Player} (storing available formats). Prompts were carefully phrased to avoid priming specific nouns, instead describing the data's nature (e.g., ``a set of all such tuples''). Responses were manually cleaned and mapped to \texttt{plural} or \texttt{singular} categories.
+
+\paragraph{Results}
+The survey results, detailed in Table~\ref{tab:plural_survey}, reveal a stark and statistically significant divergence between the two groups. 
+
+\begin{table}[ht]
+\scriptsize
+\centering
+\caption{Comparison of plural noun usage in survey responses.}
+\label{tab:plural_survey}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} & \multicolumn{2}{c}{\textbf{China}} & & \\
+\textbf{Scenario} & \textbf{Sample Size} & \textbf{\%} & \textbf{Sample Size} & \textbf{\%} & \textbf{\% Change} & \textbf{\textit{p}-value} \\
+\midrule
+Minesweeper & 152 & 58.55\% & 95 & 31.58\% & --46.07\% & 0.0013 \\
+Social Media & 114 & 68.42\% & 61 & 27.87\% & --59.27\% & 0.0003 \\
+Video Player & 84 & 78.57\% & 51 & 50.98\% & --35.12\% & 0.0029 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across all tasks, American respondents used plural nouns significantly more frequently than Chinese respondents. The disparity was most pronounced in the \textit{Social Media} task, where plural usage dropped from $68.42\%$ (USA) to $27.87\%$ (China), representing a relative decrease of $59.27\%$ ($p < 0.001$). These findings strongly support the hypothesis that the lack of obligatory plural marking in Mandarin grammar transfers to the naming of collection-based variables in source code.
+
+\subsection{Interrogative Word Order in Boolean Identifiers}
+
+\subsubsection{Theoretical Background and Motivation}
+English and Mandarin Chinese exhibit fundamental differences in the syntactic structures used to form yes-no questions. In English, the primary mechanism is \textit{Subject-Auxiliary Inversion}, where the auxiliary or copula verb (e.g., "is") is moved to the front of the sentence (e.g., "The cell is flagged" becomes "Is the cell flagged?"). 
+
+In contrast, Mandarin Chinese maintains a canonical word order. Questions are typically formed by appending a final interrogative particle such as \textit{嗎} (ma) or by employing an \textit{A-not-A} construction (e.g., \emph{他是不是學生？}, \textit{tā shì bu shì xuéshēng?}—literally, "He is-not-is a student?"). Because boolean identifiers in source code often serve as implicit questions (e.g., \texttt{is\_enabled}), we hypothesize that these native linguistic structures influence how developers order components within an identifier. Specifically, we investigate whether the English-centric "is-noun-state" pattern (interrogative order) is less prevalent among native Mandarin speakers compared to the "noun-is-state" pattern (declarative order).
+
+\subsubsection{Survey Experiment}
+
+\paragraph{Methodology}
+To evaluate word order preferences, we designed a set of closed-ended reordering tasks across three scenarios (Minesweeper, Social Media, and Video Player). Participants were provided with four mandatory components: a verb (e.g., ``check''), a head noun (e.g., ``cell''), the copula (``is''), and a state descriptor (e.g., ``flagged''). 
+
+The instructions were carefully neutralized to avoid priming. For example, rather than asking participants to ``check if the cell is flagged'' (which favors the interrogative order), we used phrases such as ``check the status of the cell.'' Participants were required to reorder these words into a coherent variable name, allowing us to measure the proportion of respondents who chose the Interrogative Pattern (\texttt{is\_noun\_state}) versus the Declarative Pattern (\texttt{noun\_is\_state}).
+
+\paragraph{Results}
+
+Table~\ref{tab:is_noun_state} summarizes the preference for the "is-noun-state" pattern across the two demographic groups.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}}
+& \multicolumn{2}{c}{\textbf{China}}
+& & \\
+\textbf{Scenario}
+& \textbf{Count}
+& \textbf{\%}
+& \textbf{Count}
+& \textbf{\%}
+& \textbf{\% Change}
+& \textbf{p-value} \\
+\midrule
+Minesweeper   & 168 & 64.29\% & 89  & 34.83\% & –45.82\% & <0.0001 \\
+Social Media  & 165 & 64.85\% & 86  & 26.74\% & –58.76\% & <0.0001 \\
+Video Player  & 171 & 67.84\% & 99  & 33.33\% & –50.86\% & <0.0001 \\
+\bottomrule
+\end{tabular}
+\caption{Usage rates of the interrogative "is-noun-state" pattern (e.g., \texttt{isCellFlagged}) by group.}
+\label{tab:is_noun_state}
+\end{table}
+
+
+
+The data reveals a stark and statistically significant divergence ($p < 0.0001$ across all scenarios) between American and Chinese developers. American developers demonstrate a consistent preference for the interrogative pattern, with roughly two-thirds (64--68\%) adopting the \texttt{is\_noun\_state} structure. Conversely, Chinese developers preferred this pattern in only approximately one-third of cases (26--35\%).
+
+This suggests a fundamental difference in the mental models applied to identifier construction. While American developers appear to lean into the English grammatical rule of subject-auxiliary inversion for questions, Chinese developers favor a structure that mirrors the canonical word order of Mandarin, where the subject precedes the verb even in interrogative contexts. This finding indicates that native linguistic interference is a primary factor in the structural variance of boolean identifiers.
+
+\subsection{Copula Verb Omission}
+
+\subsubsection{Theoretical Background and Motivation}
+In English syntax, a copula verb (a form of ``to be'') is strictly required to link a subject to a predicate adjective (e.g., ``He is tired''). Conversely, Mandarin Chinese typically omits the copula when the predicate is an adjective. The Chinese equivalent uses the structure \emph{subject + intensifier + adjective} (e.g., \emph{他很累}, tā hěn lèi), which translates literally to ``He very tired''~\cite{wals-120-is}. 
+
+We hypothesized that this fundamental syntactic divergence influences identifier naming conventions. specifically, we posited that Chinese developers are more likely to mirror their native linguistic patterns by omitting the copula in boolean identifiers (preferring \texttt{screen\_off} over \texttt{screen\_is\_off}).
+
+\subsubsection{Survey Experiment}
+\paragraph{Methodology}
+To test this hypothesis, we analyzed responses from the open-ended coding tasks described in the survey methodology. Participants were presented with three distinct scenarios (Minesweeper, Social Media, and Video Player) and asked to name a function responsible for checking the state of a specific entity. 
+
+To mitigate accessibility bias, the prompts provided context through behavioral descriptions (e.g., renaming a \texttt{UNAMED\_FUNCTION}) rather than prescriptive natural language instructions. This allowed participants to construct names freely without being primed to include or exclude specific grammatical elements. We parsed the resulting function names to quantify the rate of copula omission, categorizing names that lacked the verb ``is'' (e.g., \texttt{cell\_flagged}) against those that included it.
+
+\paragraph{Results}
+Table~\ref{tab:copula_omission_scenarios} presents the comparative analysis of copula omission rates between American and Chinese developers. The data reveals a distinct and consistent trend: Chinese participants omitted the copula verb at notably higher frequencies than their American counterparts across all three scenarios.
+
+This difference reached statistical significance in the Minesweeper ($p = 0.0027$) and Video Player ($p = 0.0080$) scenarios. In the Social Media scenario, while the p-value ($p = 0.0617$) fell just outside the standard threshold for significance, the directionality of the data remains consistent with the broader findings.
+
+From a practical standpoint, the effect size is substantial. In the statistically significant scenarios, the omission rate among Chinese developers was approximately 14 to 16 percentage points higher than that of US developers. These findings strongly suggest that the optional nature of the copula in Chinese adjectival predicates exerts a measurable influence on English identifier naming practices among native Chinese speakers.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\caption{Copula verb omission rates in identifier naming across different scenarios and participant groups.}
+\label{tab:copula_omission_scenarios}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}}
+& \multicolumn{2}{c}{\textbf{China}}
+& & \\
+\textbf{Scenario}
+& \textbf{Sample Size}
+& \textbf{\%}
+& \textbf{Sample Size}
+& \textbf{\%}
+& \textbf{\% Change}
+& \textbf{p-value} \\
+\midrule
+Minesweeper     & 153 & 45.10\% & 97  & 61.86\% & +16.76 & 0.0027 \\
+Social Media    & 166 & 69.28\% & 104 & 78.85\% & +9.57  & 0.0617 \\
+Video Player    & 170 & 51.76\% & 101 & 66.34\% & +14.58 & 0.0080 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tense Marking in Identifier Naming}
+
+\subsubsection{Theoretical Background and Motivation}
+English and Mandarin Chinese differ fundamentally in how they encode temporal information. English morphology typically marks the simple past tense via the \emph{-ed} suffix on regular verbs (e.g., \emph{walk} becomes \emph{walked}). In contrast, Mandarin verbs are morphologically invariable; they do not undergo inflection to indicate tense. Instead, temporal context is established through adverbs (e.g., \emph{昨天}, ``yesterday'') or aspectual particles such as \emph{了} (le), as observed in \emph{他昨天去學校了} (``He went to school yesterday'') \cite{Chinese-gender-tense, Chinese-past}.
+
+This stark typological distinction motivates an investigation into whether native language grammar influences identifier naming conventions. Specifically, we hypothesize that due to the lack of morphological tense marking in their native language, Chinese developers are less likely to utilize English past-tense verb forms (e.g., \texttt{data\_processed}) compared to base forms (e.g., \texttt{data\_process}) when naming identifiers.
+
+\subsubsection{Github Analysis}
+
+\paragraph{Methodology}
+To test this hypothesis, we analyzed the prevalence of regular past tense verb forms ending in \texttt{-ed} (e.g., \texttt{created}, \texttt{updated}) across codebases authored by Chinese-speaking and English-speaking developers. 
+
+We utilized the WordNet lexical database via the NLTK library to identify valid verbal morphology. An identifier subword was categorized as a past-tense verb if it ended in \texttt{-ed} and appeared as a verb in the top three synsets returned by \texttt{wordnet.synsets}. We then calculated the percentage of identifiers containing such past-tense markings for each developer group to determine if significant frequency differences existed.
+
+\paragraph{Results}
+Table~\ref{tab:past_tense_ed_usage} presents the comparative usage of past tense \texttt{-ed} verb forms in identifiers between United States (English-speaking) and Chinese developers.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} 
+& \multicolumn{2}{c}{\textbf{China}} 
+& & \\
+\textbf{Category} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{\% Change} 
+& \textbf{p-value} \\
+\midrule
+Verb Inflection: Past Tense (\texttt{-ed}) & 44{,}094 & 9.57\%  & 37{,}505 & 6.19\%  & –35.34 & 0.0003 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of past tense \texttt{-ed} verb usage in identifiers between USA and China.}
+\label{tab:past_tense_ed_usage}
+\end{table}
+
+The analysis reveals a statistically significant difference in naming practices ($p = 0.0003$). English-speaking developers in the USA utilized past-tense forms in 9.57\% of the analyzed identifiers ($N = 44{,}094$), whereas Chinese developers did so in only 6.19\% of cases ($N = 37{,}505$). This represents a substantial 35.34\% decrease in the relative frequency of past-tense marking among Chinese developers. 
+
+These results provide strong evidence that the lack of morphological tense marking in the Mandarin language correlates with a reduced tendency to encode tense morphologically in English source code identifiers.
+
+\subsection{Genitive Structure in Identifier Naming}
+\label{sec:GenitiveNoun}
+
+\subsubsection{Theoretical Background and Motivation}
+Mandarin Chinese and English employ fundamentally different grammatical strategies to express \emph{genitive relationships}—constructions signifying possession or close association between nouns. 
+
+In English, possession is expressed through two primary structures: the clitic possessive \emph{'s} form (e.g., ``John's book'') and the prepositional \emph{of}-construction (e.g., ``the book of John''). Conversely, Mandarin Chinese consistently utilizes a strict \textbf{possessor-first} syntax, where the possessor is followed by the associative particle \emph{的} (de) and subsequently the head noun. For instance, the phrase \emph{約翰的書} maps directly to the structure ``John [de] book'' \cite{wals-86-Genetive-Noun}.
+
+Given this distinct structural divergence—where English offers flexibility (possessor-first or possessor-after) and Mandarin requires a strict possessor-first order—we investigate whether this linguistic constraint influences the identifier naming conventions of native Chinese developers compared to their English-speaking counterparts. Specifically, we ask:
+Does the strict possessor-first syntax of Mandarin lead Chinese developers to utilize possessor-first identifier structures (e.g., \texttt{user\_name} rather than \texttt{name\_user}) more frequently than English speakers?
+
+\subsubsection{Survey Experiment}
+\paragraph{Methodology}
+To analyze naming patterns in open-source repositories, we employed the \textit{spaCy} dependency parser to extract identifiers representing possession or ownership relationships (e.g., \texttt{userProfile}, \texttt{accountBalance}). We isolated identifiers that explicitly denote a possessor (e.g., \texttt{user}) and a possessed noun (e.g., \texttt{profile}). We then calculated the frequency of possessor-first constructions (e.g., \texttt{userProfile}) versus alternative orderings (e.g., \texttt{profileOfUser} or \texttt{profileUser}) across codebases authored by Chinese-speaking and English-speaking developers.
+
+\paragraph{Results}
+Table~\ref{tab:genitive_noun_order} presents the comparative usage of possessive constructions where the possessor precedes the noun.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} 
+& \multicolumn{2}{c}{\textbf{China}} 
+& & \\
+\textbf{Category} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{\% Change} 
+& \textbf{p-value} \\
+\midrule
+Genitive: Possessor-First & 703 & 39.02\% & 615 & 22.01\% & –43.59 & 0.0180 \\
+\bottomrule
+\end{tabular}
+\caption{Prevalence of Possessor-First structures (e.g., \texttt{userProfile}) in identifiers.}
+\label{tab:genitive_noun_order}
+\end{table}
+
+The analysis reveals a statistically significant difference ($p=0.0180$) with a substantial effect size. Contrary to the linguistic hypothesis, Chinese-speaking programmers are 43.59\% less likely to use the possessor-first construction favored by their native language than American programmers. While 39.02\% of relevant identifiers in the US corpus followed the \texttt{possessor-noun} pattern, only 22.01\% did so in the Chinese corpus. This suggests that native linguistic syntax does not map directly to naming conventions; rather, Chinese developers may prefer alternative ordering structures (such as \texttt{noun-possessor}).
+
+
+\subsection{Naming Conventions}
+\label{sec:NamingConventions}
+
+\subsubsection{Theoretical Background and Motivation}
+The formatting of identifiers, typically referred to as naming conventions, constitutes a foundational element of source code legibility and software maintenance. Dominant patterns such as \texttt{camelCase} and \texttt{snake\_case} have been the subject of significant empirical study, with evidence suggesting a cognitive trade-off: \texttt{camelCase} may facilitate higher comprehension accuracy for novice programmers, whereas \texttt{snake\_case} often enables increased reading speeds among experienced developers \cite{Binkley-camelCaseSnake_case, Binkley-identifierStyleComprehension}. 
+
+Beyond cognitive efficiency, stylistic consistency is a primary metric of code quality; deviations from established conventions are frequently categorized as technical debt or violations of best practices \cite{Butler-identifierAffectsCodeQuality2010, RalfSecondaryButler1}. However, nuanced stylistic variation is not always deleterious; when applied systematically, it can serve as a semantic signal to denote variable scope or architectural hierarchy \cite{Dror-ZipfLaw}. 
+
+While the Python ecosystem is governed by the PEP 8 standard, the degree to which developers adhere to these guidelines often fluctuates based on institutional norms or individual educational backgrounds. This section investigates whether these stylistic proclivities are influenced by a developer's linguistic or regional origin. Specifically, we address the following: Are there observable differences in the adoption of naming conventions (e.g., camelCase vs. snake\_case) between Chinese and American developers?
+
+\subsubsection{Github Analysis}
+
+\paragraph{Methodology}
+We analyzed identifier naming styles across our GitHub repository dataset. To ensure a rigorous comparison, we programmatically classified each identifier into five categories: \texttt{lowercase}, \texttt{snake\_case}, \texttt{camelCase}, \texttt{PascalCase}, and \texttt{SCREAMING\_SNAKE\_CASE}, using a regex-based classification engine. todo: add this part to github
+
+A critical methodological distinction in this study is the isolation of multi-word identifiers (identifiers composed of two or more "hardwords"). In single-word identifiers (e.g., \texttt{data}), the concept of a "naming convention" is largely moot, as there are no boundaries to separate; consequently, the vast majority of such names default to \texttt{lowercase}. Including these in the general distribution creates a ``ceiling effect" for the \texttt{lowercase} category, potentially obscuring the intentional stylistic choices developers make when forced to combine terms. By focusing exclusively on multi-word identifiers, we gain a clearer lens into the stylistic preferences—such as the choice between underscores or capitalization—that define a developer's habitus.
+
+\paragraph{Results}
+
+
+
+The distribution of naming conventions for multi-word identifiers is illustrated in Figure~\ref{fig:naming_convention_multiword}. Our analysis reveals several key insights:
+
+\begin{itemize}
+    \item \textbf{Universal Dominance of \texttt{snake\_case}:} For both populations, \texttt{snake\_case} is the primary convention, appearing in over 60\% of multi-word identifiers. This suggests that the Python community's PEP 8 standards exert a stronger influence than regional or linguistic backgrounds.
+    
+    \item \textbf{Divergence in Secondary Styles:} Despite the shared preference for \texttt{snake\_case}, subtle ``stylistic fingerprints" emerge in the secondary choices. American developers exhibit a significantly higher propensity for \texttt{camelCase} compared to Chinese developers. 
+    
+    \item \textbf{Non-standard Grouping:} Chinese developers show a slightly higher frequency of using unseparated \texttt{lowercase} for multi-word strings (e.g., \texttt{username} instead of \texttt{user\_name}) and \texttt{SCREAMING\_SNAKE\_CASE}. 
+\end{itemize}
+
+These findings indicate that while global coding standards provide a baseline of uniformity, the "residual" stylistic choices—the secondary conventions developers fall back on—differ across cultural lines. This may reflect differences in early CS education or the influence of other dominant languages (such as Java's influence on \texttt{camelCase} usage) within different regional ecosystems.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/naming_convention_comparison_multiword.pdf}
+\caption{Naming conventions comparison (multi-hardword)}
+\label{fig:naming_convention_multiword}
+\end{figure}
+
+\subsection{Cross-Cultural Variations in Identifier Length}
+
+\subsubsection{Theoretical Background and Motivation}
+Identifier nomenclature represents a fundamental optimization problem in software engineering, requiring a balance between informativeness and brevity. Prior research has quantified this trade-off by analyzing naming efficiency through average identifier length and lexical structure \cite{Dror-HowDevChoseName, Dror-ReproducingHowDev, japanese-Java_scope}, establishing that these naming choices exert a measurable influence on overall code quality \cite{Butler-identifierAffectsCodeQuality2010}.
+
+The cognitive load associated with identifier length is dual-natured. While extended identifiers enhance descriptiveness, they can paradoxically impede readability and strain developer recall \cite{binkley-identifierLengthMemory, Dror-NameRelocation, Kawamoto-Concise, Hofmeister-Abbreviation}. Conversely, although concise names reduce visual clutter, they frequently suffer from semantic dilution and ambiguity, which can increase the likelihood of defects \cite{Hofmeister-Abbreviation, Martin-CleanCode, japan-changeProness}. 
+
+Current industry standards propose a context-sensitive heuristic to resolve this tension. Proponents of ``Clean Code" suggest that identifier verbosity should be proportional to its scope; specifically, wider or public-facing scopes necessitate higher precision, while test suites prioritize absolute clarity over brevity \cite{Martin-CleanCode, AlSuhaibani-ProfessionalDevNamingMethods}. 
+
+Despite these established norms, there is a significant gap in understanding how cultural and linguistic backgrounds influence these naming decisions. This research seeks to address this gap by performing a comparative analysis of identifier length conventions between Chinese and American developers, exploring whether regional programming cultures diverge in their approach to this fundamental trade-off.
+
+\subsubsection{Github Analysis}
+
+\paragraph{Methodology}
+To quantify naming patterns across regions, we analyzed projects authored by Chinese-speaking and English-speaking developers using three distinct metrics:
+\begin{itemize}
+    \item \textbf{Character Length:} The total number of characters in the identifier.
+    \item \textbf{Hardword Length:} The average length of the constituent sub-terms (parsed via camelCase or snake\_case).
+    \item \textbf{Word Count:} The total number of hardwords composing the name.
+\end{itemize}
+
+\paragraph{Results}
+Our analysis, summarized in Table \ref{tab:zipf_length_metrics}, reveals a nuanced relationship between developer background and identifier structure.
+
+\begin{table}[ht]
+\scriptsize
+\centering
+\caption{Comparative Analysis of Identifier Length Metrics}
+\label{tab:zipf_length_metrics}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} & \multicolumn{2}{c}{\textbf{China}} & & \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\textbf{Metric} & \textbf{N} & \textbf{Mean} & \textbf{N} & \textbf{Mean} & \textbf{\% $\Delta$} & \textbf{$p$-value} \\
+\midrule
+Total Character Length      & 221,280 & 6.65 & 185,562 & 6.42 & $-3.43\%$ & 0.0609 \\
+Hardword Character Length   & 321,264 & 4.63 & 273,105 & 4.41 & $-4.55\%$ & 0.0010 \\
+Hardword Count per Name     & 221,280 & 1.43 & 185,562 & 1.45 & $+1.30\%$ & 0.3014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The most significant divergence appears in the lexical density of the identifiers. Hardwords used by Chinese developers are significantly shorter than those used by American developers ($4.41$ vs. $4.63$ characters; $p = 0.0010$). This suggests a preference for ``lexically compact" terms, potentially driven by more frequent use of abbreviations or shorter synonyms.
+
+This preference for brevity at the component level translates into shorter overall identifier lengths for the Chinese cohort ($6.42$ vs. $6.65$). While this result falls just outside the standard significance threshold ($p = 0.0609$), it indicates a strong trend consistent with the hardword findings.
+
+Crucially, however, the conceptual complexity—defined by the number of hardwords per identifier—shows no statistical difference between the two groups ($p = 0.3014$). This implies that while the linguistic ``building blocks" differ in length, the structural logic used to compose identifiers is cross-culturally consistent. As visualized in Figures \ref{Figure:length_letter_to_word(USA)} and \ref{length_letter_to_word(China)}, both groups follow similar distributional patterns, reinforcing the conclusion that cultural background influences lexical choice rather than structural composition.
+
+% --- Figure Placements ---
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Graphs/length_letter_to_word(USA).pdf}
+    \caption{Distribution of identifier length by word count (USA)}
+    \label{Figure:length_letter_to_word(USA)}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Graphs/length_letter_to_word(China).pdf}
+    \caption{Distribution of identifier length by word count (China)}
+    \label{length_letter_to_word(China)}
+\end{figure}
+
+
+\subsection{Morphological Characteristics}
+
+\subsubsection{Theoretical Background and Motivation}
+The quality and readability of an identifier are heavily influenced by its lexical composition—the types of building blocks used to construct it. This research seeks to compare the prevalence of these different units in the code of Chinese and American developers, focusing on the tension between descriptiveness and conciseness.
+
+\textbf{Dictionary Words}\\
+The use of semantically rich, full dictionary words is the foundation of descriptive naming. Identifier names that clearly convey a variable's purpose are widely encouraged in software engineering best practices, and research has consistently shown that using dictionary-based terms improves comprehension \cite{Corazza-Abbreviation, japanese-Java_scope, Lawrie-Codequality2007a}. Frameworks for systematically promoting descriptiveness often rely on these lexicon- and grammar-based components \cite{Caprile-ReconstructingIdentifier}.
+
+\textbf{Abbreviations}\\
+The cognitive impact of abbreviations in code is a subject of ongoing debate. While they serve the goal of conciseness, they often do so at the expense of clarity. Some studies report that abbreviations can reduce comprehension and maintainability \cite{Hofmeister-Abbreviation, Takang-Abbreviation}, while others find their impact is minimal, particularly when the terms are familiar to the development team or strictly domain-specific \cite{Lawrie-Abbreviation, Scanniello-Abbreviation, AlSuhaibani-ProfessionalDevNamingMethods}.
+
+\textbf{Numbers and Lexical Noise}\\
+The use of numbers in variable names is typically considered a form of lexical noise that detracts from identifier quality. Practices such as using sequential numeric suffixes (e.g., \texttt{comment\_1}, \texttt{comment\_2}) are often criticized for indicating a lack of meaningful differentiation between variables \cite{oop_naming_practices}. Similarly, typographical errors harm readability by increasing the cognitive load on the developer, who must mentally correct the word to understand its intent.
+
+
+\subsubsection{GitHub Experiment}
+
+\paragraph{Method}
+Our analysis of identifier morphology began by classifying each constituent softword into mutually exclusive categories, primarily distinguishing between \textbf{dictionary words}, \textbf{abbreviations}, \textbf{numbers}, \textbf{typographical errors}, and \textbf{unidentifiable words}.
+
+To assign each softword to a category, we employed a hierarchical classification pipeline. The process was executed in a specific order to handle simpler cases first and preserve the most ambiguous tokens for advanced analysis:
+\begin{itemize}
+    \item \textbf{Numerical Analysis:} Tokens were first processed using regular expressions to identify and label simple numerical tokens.
+    \item \textbf{Dictionary Lookup:} We performed a lookup against the ENABLE (Enhanced North American Benchmark Lexicon) based dictionary. Any matching token was classified as a dictionary word.
+    \item \textbf{Abbreviations and Typos:} Tokens that were not numbers or dictionary words were passed to a hybrid classifier utilizing a Large Language Model (LLM) to distinguish between intentional abbreviations (including acronyms and technical terms) and typographical errors.
+    \item \textbf{Unidentifiable:} Any token not classified in the preceding steps was labeled as unidentifiable.
+\end{itemize}
+
+Following the labeling of every softword, we conducted a series of quantitative and qualitative analyses. We measured the proportion of identifiers in each dataset composed of dictionary words, abbreviations, typos, numbers, or unidentifiable terms. Finally, to move beyond aggregate statistics, we qualitatively compared the most frequent full identifiers, hardwords, and abbreviations from each cohort, and analyzed the natural frequency distribution of the vocabulary used.
+
+\paragraph{Results}
+Table~\ref{tab:morphological} presents a detailed comparison of the morphological characteristics of identifiers from the Chinese and American codebases. The analysis reveals a clear and consistent divergence in naming styles, primarily centered on a trade-off between conciseness and lexical formality.
+
+\begin{table}[H]
+\scriptsize
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{USA}} 
+& \multicolumn{2}{c}{\textbf{China}} 
+& & \\
+\textbf{Category} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{Sample Size} 
+& \textbf{\%} 
+& \textbf{\% Change} 
+& \textbf{p-value} \\
+\midrule
+Abbreviation Usage & 221{,}280 & 16.94\% & 185{,}562 & 19.85\% & 17.16 & 0.0000 \\
+Only Contains Dictionary Words        & 221{,}280 & 63.75\% & 185{,}562 & 59.80\% & –6.19 & 0.0029 \\
+Typo     & 221,280 & 0.18\% & 185,562 & 0.43\% & 142.89 & 0.0001 \\
+Contains Number      & 221,280 & 2.58\% & 185,562 & 3.97\% & 54.21  & 0.0001 \\
+Unidentifiable       & 221,280 & 0.31\% & 185,562 & 0.47\% & 51.06  & 0.0517 \\
+\bottomrule
+\end{tabular}
+\caption{Morphological Difference in identifiers between USA and China.}
+\label{tab:morphological}
+\end{table}
+
+The most significant findings indicate distinct strategies for achieving brevity. Chinese developers are considerably more likely to utilize abbreviations, with a usage rate of 19.85\% compared to 16.94\% for American developers ($p < 0.0001$). This preference for conciseness is further reflected in a higher incidence of lexical "noise": identifiers from the Chinese cohort contain significantly more numbers (3.97\% vs. 2.58\%, $p < 0.0001$) and typographical errors (0.43\% vs. 0.18\%, $p < 0.0001$).
+
+Conversely, American developers show a stronger preference for using identifiers composed exclusively of full English dictionary words (63.75\% vs. 59.80\%, $p = 0.0029$). This suggests a greater emphasis on semantic transparency and adherence to standard lexical forms over brevity.
+
+Figure~\ref{graph_softwareTypeComparison} visualizes this breakdown. While the distribution of softword types is broadly similar for both groups—with dictionary words forming the vast majority of all softwords—the graph illustrates the statistically significant shift identified in Table~\ref{tab:morphological}. American developers maintain a higher proportion of dictionary words, reinforcing a preference for formal lexical clarity, while Chinese developers utilize a significantly higher proportion of abbreviations and numerical tokens.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/softword_type_comparison.pdf}
+\caption{Softword type comparison.}
+\label{graph_softwareTypeComparison}
+\end{figure}
+
+In essence, while both groups build their identifiers from the same fundamental components, they use them in different measures. This reflects a stylistic divergence between a clarity-focused strategy (favoring dictionary words) and a conciseness-focused strategy (favoring abbreviations and numbers).
+
+
+\paragraph{Divergent Vocabulary}
+To delve deeper into lexical differences beyond the most common terms, Table~\ref{tab:word_freq} lists the 40 words that are most disproportionately frequent in the Chinese developer dataset compared to the American one.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of Word Frequencies between China and USA Datasets}
+\label{tab:word_freq}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Word} & \textbf{China} & \textbf{USA} & \textbf{Percent\_Change} \\
+\midrule
+slave      & 0.000208 & 5.163822e-07 & 40133.851273 \\
+guid       & 0.000246 & 8.351777e-07 & 29384.099204 \\
+cypher     & 0.000104 & 3.683886e-07 & 28070.662100 \\
+stale      & 0.000171 & 7.099499e-07 & 24051.242174 \\
+ipa        & 0.000126 & 6.914553e-07 & 18139.866700 \\
+anonymous  & 0.000136 & 8.351777e-07 & 16194.392678 \\
+bullets    & 0.000122 & 7.648257e-07 & 15895.757556 \\
+importer   & 0.000164 & 1.118709e-06 & 14600.163918 \\
+foot       & 0.000339 & 2.798638e-06 & 12026.630055 \\
+mongodb    & 0.000395 & 3.290331e-06 & 11912.108351 \\
+entrez     & 0.000117 & 1.095290e-06 & 10559.246575 \\
+chinese    & 0.000285 & 2.883869e-06 & 9791.429111 \\
+far        & 0.000036 & 3.683886e-07 & 9744.978467 \\
+ei         & 0.000036 & 3.683886e-07 & 9628.747976 \\
+poses      & 0.000094 & 9.820048e-07 & 9470.713057 \\
+ips        & 0.000067 & 8.351777e-07 & 7965.876906 \\
+inputbox   & 0.000076 & 9.820048e-07 & 7668.164899 \\
+dw         & 0.000068 & 8.864855e-07 & 7564.037580 \\
+references & 0.000177 & 2.384324e-06 & 7303.721644 \\
+security   & 0.000115 & 1.591058e-06 & 7144.905406 \\
+director   & 0.000064 & 8.849753e-07 & 7088.799347 \\
+fw         & 0.000123 & 1.962420e-06 & 6190.897201 \\
+coll       & 0.000120 & 1.922984e-06 & 6139.381210 \\
+autocommit & 0.000047 & 7.648257e-07 & 5988.885794 \\
+weakref    & 0.000062 & 1.038368e-06 & 5911.268575 \\
+attention  & 0.000158 & 2.669871e-06 & 5800.972531 \\
+divide     & 0.000041 & 6.914553e-07 & 5781.806188 \\
+cdata      & 0.000041 & 7.099499e-07 & 5683.364057 \\
+vb         & 0.000496 & 8.833034e-06 & 5509.852925 \\
+bn         & 0.000426 & 7.612482e-06 & 5502.579440 \\
+singer     & 0.000089 & 1.591058e-06 & 5490.753425 \\
+suf        & 0.000046 & 8.315490e-07 & 5465.415587 \\
+purchase   & 0.000050 & 9.328793e-07 & 5289.938276 \\
+sorter     & 0.000053 & 9.859988e-07 & 5284.942126 \\
+baidu      & 0.000059 & 1.095290e-06 & 5241.267743 \\
+mx         & 0.000075 & 1.423234e-06 & 5185.702855 \\
+decay      & 0.000201 & 3.872592e-06 & 5087.471794 \\
+picture    & 0.000077 & 1.509491e-06 & 5033.364855 \\
+isotope    & 0.000053 & 1.032764e-06 & 5015.864378 \\
+hybrid     & 0.000026 & 5.163822e-07 & 4936.050835 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We can group these divergent words into several indicative categories:
+\begin{itemize}
+    \item \textbf{Specific Technical Jargon:} A clear pattern is the prevalence of terms related to particular technologies, such as \texttt{guid}, \texttt{mongodb}, \texttt{cypher}, and \texttt{autocommit}. This indicates a different distribution of preferred technology stacks within the sampled projects.
+    \item \textbf{Regionally-Specific Terms:} The list contains words with a clear regional fingerprint, most notably \texttt{baidu}, and a high relative frequency of the word \texttt{chinese} itself.
+    \item \textbf{Evolving Terminology:} The prominence of the word \texttt{slave} is noteworthy. Likely referring to the "master/slave" architectural pattern, its high frequency here suggests that older terminology—which has been largely deprecated in Western tech communities in recent years—remains more common in the sampled Chinese codebases.
+\end{itemize}
+
+This vocabulary analysis suggests that while the structural strategies of naming (e.g., word selection based on frequency) are shared, the specific content is shaped by differing technical ecosystems and cultural contexts.
+
+\subsection{Zipfian Analysis and Lexical Economy}
+\label{Review:NameLength}
+
+\subsubsection{Theoretical Background and Motivation}
+Prior research by \cite{Dror-ZipfLaw} establishes a link between identifier length and natural language principles, specifically the ``Principle of Least Effort.'' This principle posits an inverse correlation between word length and usage frequency: the most frequently used terms in a language tend to be the shortest.
+
+This phenomenon underpins Zipf's Law, a foundational model in quantitative linguistics predicting that the frequency of a word decays proportionally to its rank:
+\[
+f(r) = \frac{f(1)}{r}
+\]
+where $r$ is the rank of a word in a frequency table and $f(r)$ is its frequency. Studies by \cite{Dror-ZipfLaw, Dror-Reanalysis} have demonstrated that identifier frequency in software source code adheres to a Zipfian distribution. This suggests that software naming—much like natural language—is governed by the competing pressures of repetition, regularity, and economy. \cite{Dorin-LinguisticEconomy} framed this trade-off as ``Linguistic Economy,'' where developers must navigate the tension between conciseness (brevity) and clarity (descriptiveness).
+
+\subsubsection{GitHub Experiment}
+
+\paragraph{Methodology}
+To assess conformity to Zipfian laws and lexical economy, we analyzed the relationship between identifier frequency and length. Length was measured in two dimensions: character count and ``hardword'' count (the number of constituent words within a \texttt{camelCase} or \texttt{snake\_case} identifier).
+
+\paragraph{Results: Length vs. Frequency}
+Figure~\ref{Figure:length_to_frquency_bag} illustrates the average character length of identifiers across frequency rank intervals, while Figure~\ref{percent_letter_length_to_rank_bag} presents the percentage distribution.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/length_to_frquency_bag.pdf}
+\caption{Average Identifier Length by Frequency Rank}
+\label{Figure:length_to_frquency_bag}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/percent_letter_length_to_rank_bag.pdf}
+\caption{Distribution of Identifier Lengths by Rank (Percentage)}
+\label{percent_letter_length_to_rank_bag}
+\end{figure}
+
+The data in Figure~\ref{Figure:length_to_frquency_bag} validates the "Principle of Least Effort" across both demographics. As frequency decreases (moving left to right across rank bins), average identifier length increases. This confirms that both Chinese and American developers broadly adhere to Zipfian patterns, reserving short names for high-frequency concepts.
+
+However, a divergence appears within the highest-frequency identifiers (top 10 rank bin). Chinese developers exhibit a tight clustering of lengths between three and four characters. In contrast, American developers show a wider dispersion, heavily utilizing identifiers between one and four characters.
+
+Figure~\ref{percent_letter_length_to_rank_bag} elucidates the lexical choices driving this divergence. The most frequent identifiers in the Chinese dataset are predominantly three-letter words. Conversely, American developers utilize a significantly higher proportion of one-letter variables (e.g., \texttt{i}, \texttt{x}, \texttt{n}) in the top ranks. Both groups share a reliance on four-letter words (e.g., \texttt{self}, \texttt{name}, \texttt{data}). As ranking decreases (bins 11-100), the distributions converge, though Chinese identifiers retain a marginally higher median length in this intermediate range.
+
+\paragraph{Results: Hardword Analysis}
+We further examined complexity by counting ``hardwords.''\footnote{Note: Symbols and numbers are excluded. Identifiers such as \textit{``\_\_2011\_\_"} are treated as having a hardword count and length of 0.} Figure~\ref{Figure:length_to_frquency(by_number_of_hardwords)} displays the probability distribution, and Figure~\ref{Figure:length_to_frquency_cdf(by_number_of_hardwords)} displays the Cumulative Distribution Function (CDF).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{dist_comp.png}
+\caption{Identifier Frequency by Number of Hardwords}
+\label{Figure:length_to_frquency(by_number_of_hardwords)}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/length_to_frquency_cdf(by_number_of_hardwords).pdf}
+\caption{CDF of Identifier Frequency by Number of Hardwords}
+\label{Figure:length_to_frquency_cdf(by_number_of_hardwords)}
+\end{figure}
+
+While the nearly identical CDF curves in Figure~\ref{Figure:length_to_frquency_cdf(by_number_of_hardwords)} suggest a similar overall complexity profile, the probability distribution in Figure~\ref{Figure:length_to_frquency(by_number_of_hardwords)} reveals a subtle structural preference. American developers show a preference for single-hardword identifiers, whereas Chinese developers exhibit a slightly higher tendency toward two-hardword identifiers. The usage of identifiers containing three or more hardwords is negligible and uniform across both groups.
+
+\paragraph{Results: Character Count Analysis}
+Figure~\ref{Figure:length_to_frquency(by_number_of_letters)} and Figure~\ref{Figure:length_to_frquency_cdf(by_number_of_letters)} breakdown frequency by specific character counts.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{dist_comp12.png}
+\caption{Identifier Frequency by Character Count}
+\label{Figure:length_to_frquency(by_number_of_letters)}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/length_to_frquency_cdf(by_number_of_letters).pdf}
+\caption{CDF of Identifier Frequency by Character Count}
+\label{Figure:length_to_frquency_cdf(by_number_of_letters)}
+\end{figure}
+
+These figures highlight a distinct difference in verbosity. Chinese developers favor identifiers of two or three characters, evidenced by the steeper rise in their CDF curve (Figure~\ref{Figure:length_to_frquency_cdf(by_number_of_letters)}). Conversely, the American dataset displays a ``heavier tail,'' with a slower convergence to 1.0 and a consistently higher proportion of identifiers exceeding ten characters. This supports the hypothesis that American developers tend toward more descriptive naming conventions, while Chinese developers lean toward conciseness.
+
+\paragraph{Results: Zipfian Distribution}
+Finally, we examined the global distribution of identifier frequencies. Figure~\ref{Figure:Zipf_Graph} plots the rank-frequency distribution for full identifier names on a log-log scale.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/zipf_graph.pdf}
+\caption{Rank-Frequency Distribution (Full Identifiers)}
+\label{Figure:Zipf_Graph}
+\end{figure}
+
+Both datasets exhibit the linear downward slope characteristic of Zipf's Law, confirming that identifier usage in both populations follows the power-law distribution ubiquitous in natural languages. The remarkable alignment of the curves in the high-frequency domain (the head) underscores the universality of this principle in programming.
+
+However, a divergence occurs in the ``long tail.'' The American distribution (orange) extends significantly further to the right than the Chinese distribution (blue). This indicates a richer vocabulary of unique, low-frequency identifiers among American developers. It suggests a tendency to create highly specific, context-dependent names rather than reusing a smaller set of generic identifiers.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.8\textwidth]{Graphs/zipf_graph_hardword.pdf}
+\caption{Rank-Frequency Distribution (Constituent Hardwords)}
+\label{Figure:Zipf_Graph_hardword}
+\end{figure}
+
+When analyzing constituent hardwords (Figure~\ref{Figure:Zipf_Graph_hardword}), the linear Zipfian relationship curves, indicating that semantic building blocks may not follow a simple power law. Consistent with the full-identifier analysis, the American data extends further into the tail. This implies a larger effective vocabulary among American developers. The Chinese dataset, while statistically similar in shape, is more concentrated. This aligns with our previous observations regarding the Chinese preference for abbreviations and shorter forms, which naturally constrains the pool of unique hardwords.
+
+
+\subsection{Cognitive Determinants of Naming Divergence}
+
+Qualitative analysis of the open-ended survey responses suggests that lexical variation in source code is not merely a matter of linguistic preference. Rather, distinct naming strategies emerge from fundamental differences in how developers interpret the underlying programming task. We categorized these cognitive divergences into three primary dimensions: functional interpretation, logical polarity, and architectural modeling.
+
+\subsubsection{Divergence in Functional Interpretation}
+
+The most immediate source of variation arises from the ambiguity inherent in problem definition. Despite specific prompt constraints, participants frequently constructed differing mental models regarding the primary functional goal of a variable or method.
+
+This phenomenon was particularly evident in the Minesweeper scenario (Question 3), which required naming a function to validate a cell's status prior to processing a click. Responses indicated three distinct functional interpretations:
+\begin{itemize}
+    \item \textbf{State Validation:} Verifying if the cell is legally marked (e.g., \texttt{isCellFlagged}).
+    \item \textbf{Content Verification:} Determining the existence of a hazard (e.g., \texttt{cellHasBomb}).
+    \item \textbf{Interaction History:} Checking if the cell has previously been engaged (e.g., \texttt{isClicked}).
+\end{itemize}
+These results highlight a critical methodological consideration for naming studies: lexical divergence often signals that participants are solving technically distinct conceptual problems, rather than simply applying different labels to the same solution.
+
+\subsubsection{Divergence in Logical Polarity}
+
+Even when participants aligned on a functional goal, divergence occurred in the logical framing of the state. This was prevalent in Boolean identifiers, where a condition can be described via its positive state or its negative consequence.
+
+For instance, determining if a cell is interactive is logically equivalent to verifying it is \textit{not} flagged. Naming choices reflected two opposing framing strategies:
+\begin{itemize}
+    \item \textbf{State-Oriented Naming:} Describes the condition itself (e.g., \texttt{isFlagged}).
+    \item \textbf{Consequence-Oriented Naming:} Describes the permission resulting from the condition (e.g., \texttt{canRevealCell}).
+\end{itemize}
+While \texttt{isFlagged} and \texttt{preventReveal} may represent the same truth table, they imply inverted logical viewpoints—a distinction that impacts code readability and cognitive load during maintenance.
+
+\subsubsection{Divergence in Architectural Abstraction}
+
+The final dimension of divergence reflects implicit assumptions regarding the system's architecture. Participants' verb choices consistently betrayed their mental model of the data's locality and persistence.
+
+When naming data-retrieval functions, responses bifurcated based on the assumed distance of the data:
+\begin{itemize}
+    \item \textbf{Persistence Layer Model:} Names implying remote or heavy operations, such as database queries (e.g., \texttt{fetchNotifications}, \texttt{queryUserHistory}).
+    \item \textbf{In-Memory Model:} Names implying lightweight accessors on instantiated objects (e.g., \texttt{getNotifications}, \texttt{checkHistory}).
+\end{itemize}
+This suggests that identifier naming is context-dependent; developers unconsciously embed architectural assumptions—such as the existence of a database versus an object-oriented accessor—into their lexical choices.
+
+\section{Discussion and Conclusion}
+\subsection{Summary of Findings and Interpretation}
+
+This research investigated the extent to which the linguistic background of a developer systematically influences their identifier naming practices. The results reveal a nuanced reality: the influence of a developer's native language is both statistically significant and structurally real, yet it is not absolute. Rather than a simple deterministic relationship, naming practices emerge from a dynamic interplay between many factors.
+
+
+
+\paragraph{Evidence of Linguistic Transfer}
+The most compelling evidence for linguistic influence appears where programming constructs map closely to natural language grammatical patterns. In these instances, developers frequently—and likely unconsciously—transfer habits from their native tongue to their code.
+
+The most pervasive pattern observed was \textbf{grammatical simplification}. Features that are mandatory in English but absent or optional in Mandarin were consistently underutilized by Chinese developers.
+\begin{itemize}
+    \item \textbf{Pluralization:} In survey experiments, Chinese speakers were significantly less likely to use plural nouns for collection types (e.g., a $-59.27\%$ difference in the social media scenario, $p<0.001$), mirroring Mandarin's lack of mandatory nominal plural marking.
+    \item \textbf{Tense Marking:} The GitHub analysis revealed that Chinese developers used past-tense verbs ending in \texttt{-ed} far less frequently ($-35.34\%$, $p=0.0003$), aligning with the absence of morphological tense inflection in Mandarin.
+    \item \textbf{Copula Omission:} The tendency to omit linking verbs (e.g., \texttt{cell\_flagged} vs. \texttt{is\_cell\_flagged}) was significantly higher among Chinese developers, reflecting Chinese syntactic structures where such copulas are often elided.
+\end{itemize}
+
+
+
+Beyond morphology, native syntax directly influenced word order. The naming of boolean identifiers provided the most striking example. American developers exhibited an overwhelming preference for interrogative, verb-first structures (e.g., \texttt{is\_screen\_off}), utilizing this pattern roughly twice as often as their Chinese counterparts. Chinese developers showed no strong structural preference, aligning more closely with the standard Subject-Verb-Object question structure of Mandarin. With a statistical significance of $p<0.0001$ across all scenarios, this finding suggests that fundamental syntactic intuitions are transferred directly into identifier syntax.
+
+\paragraph{The Emergence of Stylistic ``Dialects"}
+Beyond grammar, our analysis revealed consistent differences in lexical style, pointing to the existence of distinct naming "dialects." The central divergence lies in the trade-off between \textbf{brevity and lexical formality}.
+\begin{itemize}
+    \item \textbf{Economy vs. Formality:} The Chinese developer codebase evinced a preference for conciseness, containing significantly more abbreviations ($+17.16\%$, $p < 0.0001$) and numbers ($+54.21\%$, $p < 0.0001$), with shorter constituent hardwords ($-4.55\%$, $p = 0.0010$). Conversely, American developers prioritized lexical formality, using full dictionary words significantly more often ($-6.19\%$, $p=0.0029$).
+    \item \textbf{Vocabulary Selection:} While fundamental identifiers (e.g., \texttt{self}, \texttt{data}, \texttt{get}) remain ubiquitous across both groups, distinct lexical conventions emerge in the secondary vocabulary. This indicates that while the ``grammar'' of code remains global, the semantic choices for domain-specific concepts diverge significantly between the two populations.
+\end{itemize}
+
+These patterns suggest that while both groups adhere to global syntactic conventions, they operate with differing stylistic priorities, resulting in codebases with measurably different lexical textures.
+
+\subsection{Future Work}
+
+This thesis establishes that native language influences naming practices; however, future research must extend beyond lexical features to encompass semantic, contextual, and generative dimensions.
+
+First, analysis should deepen to evaluate phrase-level grammatical adherence \cite{Butler-JavaNamingConvention, Binkley-POS} and semantic nuance, specifically regarding the precision of near-synonyms \cite{Dror-HowDevChoseName}. By employing Large Language Models (LLMs) to measure identifier perplexity, researchers could quantify the "naturalness" of names across groups. This linguistic analysis must be linked to quality outcomes by scanning for "Linguistic Antipatterns" \cite{Arnaoudova-antipattern2015, Dror-Comprehension} to determine if specific backgrounds correlate with misleading names. Additionally, studies should examine collaborative contexts to see if the pressure to assimilate to project norms mitigates the native-language effects observed in single-author environments \cite{Allamanis-onlyPaper, AlSuhaibani-ProfessionalDevNamingMethods}.
+
+Finally, a critical avenue for research involves benchmarking Generative AI against these human cohorts. Future work must determine whether LLMs—trained on global, multilingual corpora—merely reflect a statistical average of international naming variance or if they synthesize a superior, standardized style that outperforms human developers.
+\subsection{Threats to Validity}
+
+\paragraph{Internal and Construct Validity}
+We acknowledge the risk of Type I errors given the volume of feature comparisons, though this was mitigated by relying on a priori hypotheses. Additionally, domain-specific technical vocabulary (e.g., \texttt{mongodb}) introduces a confounding variable, where lexical clustering may reflect technical specialization rather than purely linguistic preference. Regarding the survey, responses may suffer from the lack of professional context (``top-of-mind'' answers), and despite mitigation efforts, English prompts may still introduce accessibility bias for non-native speakers~\cite{Dror-HowDevChoseName}.
+
+\paragraph{External Validity and Generalizability}
+Biases inherent to GitHub (e.g., self-reported locations, verifiable emails) may skew the sample toward established developers. Furthermore, findings specific to Python's dynamic typing may not generalize to statically typed idioms (e.g., C++). Finally, this study establishes a baseline of human-centric coding practices prior to the ubiquity of AI assistants; the potential for LLMs to act as a homogenizing force on code aesthetics remains a critical variable for future longitudinal analysis.
+
+\subsection{Conclusion}
+
+This article demonstrates that source code is not a sterile, universal medium, but a tapestry woven with the threads of human linguistic and cultural background. By quantifying how a developer's native language shapes their naming practices, we establish that software development is a fundamentally communicative act rooted in cognitive habit.
+
+The insights provided here suggest a future where development tools, education, and workflows are culturally aware rather than culturally blind. As software engineering becomes an increasingly global endeavor, understanding the diverse ways we name our concepts—both real and virtual—is essential for fostering seamless collaboration. This research offers the empirical foundation necessary to build that future, moving us toward software that is not only functional but deeply human.
+
+
+\printbibliography
+\end{document}
